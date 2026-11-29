@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<script src="../route-entry.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#48dead", "on-secondary-fixed": "#00174b", "on-primary-container": "#00586b", "outline": "#859398", "tertiary-container": "#43daaa", "on-error-container": "#ffdad6", "on-tertiary-container": "#005c43", "on-tertiary-fixed": "#002116", "on-secondary": "#002a77", "secondary-fixed-dim": "#b4c5ff", "error": "#ffb4ab", "on-tertiary": "#003828", "surface": "#061423", "secondary": "#b4c5ff", "surface-tint": "#37d7ff", "tertiary-fixed": "#6afbc9", "surface-container-high": "#1d2b3b", "primary-fixed": "#b3ebff", "error-container": "#93000a", "on-surface-variant": "#bbc9ce", "surface-container": "#132030", "primary": "#a8e9ff", "surface-dim": "#061423", "on-secondary-container": "#c8d3ff", "on-primary-fixed-variant": "#004e5f", "primary-fixed-dim": "#37d7ff", "primary-container": "#21d4fd", "on-tertiary-fixed-variant": "#00513b", "background": "#061423", "on-error": "#690005", "surface-container-highest": "#283646", "outline-variant": "#3c494e", "on-background": "#d5e4f9", "surface-variant": "#283646", "surface-bright": "#2d3a4b", "inverse-primary": "#00677d", "surface-container-lowest": "#020f1e", "secondary-container": "#0051d5", "inverse-surface": "#d5e4f9", "on-primary-fixed": "#001f27", "inverse-on-surface": "#243142", "surface-container-low": "#0e1c2c", "on-primary": "#003642", "on-surface": "#d5e4f9", "secondary-fixed": "#dbe1ff", "tertiary": "#66f7c5", "on-secondary-fixed-variant": "#003ea7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2rem", "gutter": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "telemetry-md": [ "monospace" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "telemetry-sm": [ "monospace" ], "label-md": [ "Inter" ], "headline-xl-mobile": [ "Space Grotesk" ], "headline-xl": [ "Space Grotesk" ], "label-sm": [ "Inter" ], "telemetry-lg": [ "monospace" ], "headline-sm": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ], "body-lg": [ "Inter" ] }, "fontSize": { "telemetry-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "headline-lg": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "telemetry-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "telemetry-lg": [ "16px", { "lineHeight": "22px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "headline-sm": [ "16px", { "lineHeight": "22px", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "26px", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside data-global-navigation aria-label="Primary navigation"></aside><div class="pl-64"><header data-global-top-navigation data-page-title="AI RISK ASSESSMENT &amp; EXPLAINABILITY"></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full px-space-md lg:px-margin-desktop py-space-md space-y-space-lg">
+<!-- Operational Header & Pipeline Metadata Block -->
+<section class="flex flex-col gap-space-md bg-surface-container rounded-xl p-space-md lg:p-space-lg shadow-xl relative overflow-hidden">
+<div class="absolute -right-20 -top-20 w-96 h-96 bg-primary-container/5 rounded-full blur-3xl pointer-events-none"></div>
+<div class="relative flex flex-col xl:flex-row xl:items-start justify-between gap-space-md z-10">
+<div class="w-full min-w-0 flex-1 space-y-space-xs">
+<div class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high text-tertiary font-telemetry-sm text-telemetry-sm tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+          ASTRODYNAMICS ML DIVISION // BAYESIAN CONJUNCTION CLASSIFICATION PIPELINE
+        </div>
+<h1 class="w-full font-headline-xl text-headline-xl text-on-surface tracking-tight">AI-Assisted Risk Intelligence &amp; Explainability</h1>
+<p class="w-full font-body-md text-body-md text-on-surface-variant leading-relaxed">
+          Machine learning-based triage and uncertainty quantification for candidate orbital conjunctions. Evaluates physical covariance realism, screens high-risk encounters, and prioritizes actionable operator alerts under non-Gaussian orbital dynamics.
+        </p>
+</div>
+<!-- Action Cluster -->
+<div class="flex flex-wrap sm:flex-nowrap items-center gap-space-sm shrink-0 xl:absolute xl:top-0 xl:right-0">
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-primary transition-colors flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">terminal</span>
+<span>Model Diagnostics</span>
+</button>
+<button class="px-3.5 py-2 rounded-lg bg-surface-container-high text-on-surface hover:text-primary transition-colors flex items-center gap-1.5 font-label-md text-label-md">
+<span class="material-symbols-outlined text-[16px]">picture_as_pdf</span>
+<span>Evaluation Report</span>
+</button>
+<button class="px-4 py-2 rounded-lg bg-primary-container text-on-primary font-headline-sm text-headline-sm font-semibold hover:bg-primary transition-colors flex items-center gap-1.5 shadow-[0_0_16px_rgba(33,212,253,0.35)]">
+<span class="material-symbols-outlined text-[18px]">play_circle</span>
+<span>Run Inference Batch</span>
+</button>
+</div>
+</div>
+<!-- Metadata Badges Strip -->
+<div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-space-xs pt-space-xs z-10 font-telemetry-sm text-telemetry-sm">
+<div class="bg-surface-container-low px-3 py-2 rounded">
+<span class="text-outline block uppercase tracking-wider">Model ID / Version</span>
+<span class="text-primary font-semibold font-telemetry-md text-telemetry-md">ORBIT-RISK-NET v3.2.1</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded">
+<span class="text-outline block uppercase tracking-wider">Ensemble Architecture</span>
+<span class="text-on-surface font-medium truncate block" title="Bayesian Multi-Task Ensemble (XGB + GNN)">XGBoost + MC-Dropout GNN</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded">
+<span class="text-outline block uppercase tracking-wider">Training Baseline</span>
+<span class="text-on-surface font-medium truncate block">CARA/ESA CDM Corpus v4.8 (480k)</span>
+</div>
+<div class="bg-surface-container-low px-3 py-2 rounded">
+<span class="text-outline block uppercase tracking-wider">Eval Checkpoint</span>
+<span class="text-secondary font-medium">2025-05-15 00:00 UTC</span>
+</div>
+<div class="col-span-2 md:col-span-1 bg-surface-container-low px-3 py-2 rounded flex items-center justify-between">
+<div>
+<span class="text-outline block uppercase tracking-wider">Pipeline Tier</span>
+<span class="text-tertiary font-semibold">ACTIVE // TIER-1 INFERENCE</span>
+</div>
+<span class="material-symbols-outlined text-tertiary text-[20px]">verified</span>
+</div>
+</div>
+</section>
+<!-- Performance Metric Cards (6-up Grid) -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-space-md">
+<!-- Metric 1 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">AU-ROC / PR-AUC</span>
+<span class="material-symbols-outlined text-[18px] text-primary">ssid_chart</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-primary font-bold">0.978 <span class="text-outline font-normal">/</span> 0.941</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">0.00 False Negatives on critical tier (Pc ≥ 10⁻⁴).</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-primary h-full rounded-full" style="width: 97.8%"></div>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Operator Relief</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary">filter_alt</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-tertiary font-bold">94.2%</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">14,028 low-risk noise pairs autonomously filtered.</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-tertiary h-full rounded-full" style="width: 94.2%"></div>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Model Brier Score</span>
+<span class="material-symbols-outlined text-[18px] text-secondary">tune</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-secondary font-bold">0.0142</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">Calibration error vs 72h close approaches (&lt; 0.02 nominal).</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary h-full rounded-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">F1 @ Red Tier</span>
+<span class="material-symbols-outlined text-[18px] text-primary-container">crisis_alert</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-primary-container font-bold">0.963</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">Precision: 92.8% | 100% Recall on high-risk breaches.</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-primary-container h-full rounded-full" style="width: 96.3%"></div>
+</div>
+</div>
+<!-- Metric 5 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">Inference Latency</span>
+<span class="material-symbols-outlined text-[18px] text-on-surface">speed</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-on-surface font-bold">18.4 ms</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">Cluster throughput: 4,200 CDM pairs/sec.</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-on-surface-variant h-full rounded-full" style="width: 92%"></div>
+</div>
+</div>
+<!-- Metric 6 -->
+<div class="bg-surface-container rounded-lg p-space-md shadow-md flex flex-col justify-between space-y-space-xs hover:bg-surface-container-high transition-colors">
+<div class="flex items-center justify-between text-outline">
+<span class="font-label-sm text-label-sm uppercase tracking-wider">OOD Monitor</span>
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">satellite_alt</span>
+</div>
+<div>
+<div class="font-telemetry-lg text-telemetry-lg text-tertiary-container font-bold">99.1% In-Dist</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1 leading-snug">0.9% anomalous tracks tagged for manual astrodynamics review.</p>
+</div>
+<div class="w-full bg-surface-container-low h-1 rounded-full overflow-hidden mt-1">
+<div class="bg-tertiary-container h-full rounded-full" style="width: 99.1%"></div>
+</div>
+</div>
+</section>
+<!-- Dual Visualization Panels: Reliability & Score Distribution Deck -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Panel 1: Reliability & Calibration Curve -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-lg flex flex-col space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Empirical Reliability &amp; Calibration Curve</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Predicted Bayesian Risk Probability vs. Observed Conjunction Outcome (Foster Ground Truth)</p>
+</div>
+<div class="flex items-center gap-1.5 self-start sm:self-auto bg-surface-container-low px-2 py-1 rounded font-telemetry-sm text-telemetry-sm text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span>ECE: 1.1%</span>
+</div>
+</div>
+<!-- Reliability Plot SVG -->
+<div class="w-full bg-surface-container-low rounded-lg p-3 relative flex flex-col items-center">
+<svg class="w-full h-64 overflow-visible" fill="none" viewbox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid Lines -->
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="3 3" x1="45" x2="45" y1="20" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="145" x2="145" y1="20" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="245" x2="245" y1="20" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="345" x2="345" y1="20" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="3 3" x1="445" x2="445" y1="20" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" x1="45" x2="445" y1="200" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="45" x2="445" y1="155" y2="155"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="45" x2="445" y1="110" y2="110"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-dasharray="2 4" x1="45" x2="445" y1="65" y2="65"></line>
+<line class="text-outline-variant" stroke="currentColor" x1="45" x2="445" y1="20" y2="20"></line>
+<!-- Perfect Calibration Reference (Diagonal) -->
+<line class="text-outline" stroke="currentColor" stroke-dasharray="6 4" stroke-width="1.5" x1="45" x2="445" y1="200" y2="20"></line>
+<!-- Uncertainty Band Ribbon -->
+<polygon class="text-primary-container" fill="currentColor" fill-opacity="0.12" points="45,200 85,185 145,160 215,130 295,95 375,60 445,26 445,18 375,50 295,83 215,116 145,148 85,178 45,200"></polygon>
+<!-- Empirical Model Curve -->
+<polyline class="text-primary-container" points="45,200 85,182 145,154 215,123 295,89 375,55 445,22" stroke="currentColor" stroke-width="2.5"></polyline>
+<!-- Data Points on Curve -->
+<circle class="fill-surface stroke-primary-container" cx="45" cy="200" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="85" cy="182" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="145" cy="154" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="215" cy="123" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="295" cy="89" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="375" cy="55" r="3.5" stroke-width="2"></circle>
+<circle class="fill-surface stroke-primary-container" cx="445" cy="22" r="3.5" stroke-width="2"></circle>
+<!-- Red Tier Highlight Zone -->
+<rect class="fill-error" fill-opacity="0.06" height="180" width="100" x="345" y="20"></rect>
+<line class="text-error" stroke="currentColor" stroke-dasharray="2 2" stroke-width="1" x1="345" x2="345" y1="20" y2="200"></line>
+<!-- Axis Labels -->
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="45" y="218">0.0</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="145" y="218">0.25</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="245" y="218">0.50</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="345" y="218">0.75</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="445" y="218">1.0</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="35" y="204">0.0</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="35" y="114">0.5</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="35" y="24">1.0</text>
+<text class="fill-error text-[10px] font-mono font-semibold" text-anchor="middle" x="395" y="38">RED TIER ≥ 0.75</text>
+</svg>
+<div class="flex items-center justify-between w-full mt-2 pt-2 px-space-xs font-telemetry-sm text-telemetry-sm text-on-surface-variant">
+<span>X: Mean Predicted Risk Probability</span>
+<span>Y: Empirical Fraction of High-Risk Positives</span>
+</div>
+</div>
+<!-- Curve Metrics & Legend -->
+<div class="grid grid-cols-3 gap-space-xs text-center font-telemetry-sm text-telemetry-sm">
+<div class="bg-surface-container-low p-2 rounded">
+<span class="text-outline block">Brier Score</span>
+<span class="text-primary font-semibold">0.0142</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded">
+<span class="text-outline block">Exp. Calib. Error (ECE)</span>
+<span class="text-tertiary font-semibold">1.14%</span>
+</div>
+<div class="bg-surface-container-low p-2 rounded">
+<span class="text-outline block">Max Calib. Error (MCE)</span>
+<span class="text-secondary font-semibold">2.41%</span>
+</div>
+</div>
+</div>
+<!-- Panel 2: PR-Curve & AI Risk Score Histogram -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-lg flex flex-col space-y-space-md">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Precision-Recall &amp; Score Separation</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Operating point cutoff (Threshold = 0.42) &amp; background noise separation</p>
+</div>
+<div class="flex items-center gap-1.5 self-start sm:self-auto bg-surface-container-low px-2 py-1 rounded font-telemetry-sm text-telemetry-sm text-tertiary">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>Optimal F1: 0.963</span>
+</div>
+</div>
+<!-- Histogram Stacked SVG -->
+<div class="w-full bg-surface-container-low rounded-lg p-3 relative flex flex-col items-center">
+<svg class="w-full h-64 overflow-visible" fill="none" viewbox="0 0 500 240" xmlns="http://www.w3.org/2000/svg">
+<!-- Background Axis -->
+<line class="text-outline-variant" stroke="currentColor" x1="35" x2="480" y1="200" y2="200"></line>
+<line class="text-outline-variant" stroke="currentColor" x1="35" x2="35" y1="25" y2="200"></line>
+<!-- Background Frequency Bars (Benign Noise Binning) -->
+<rect class="fill-secondary" fill-opacity="0.75" height="155" rx="1" width="30" x="45" y="45"></rect>
+<rect class="fill-secondary" fill-opacity="0.85" height="170" rx="1" width="30" x="80" y="30"></rect>
+<rect class="fill-secondary" fill-opacity="0.7" height="130" rx="1" width="30" x="115" y="70"></rect>
+<rect class="fill-secondary" fill-opacity="0.5" height="75" rx="1" width="30" x="150" y="125"></rect>
+<rect class="fill-secondary" fill-opacity="0.3" height="40" rx="1" width="30" x="185" y="160"></rect>
+<rect class="fill-secondary" fill-opacity="0.2" height="22" rx="1" width="30" x="220" y="178"></rect>
+<!-- High Risk Bins (Red Tier Peak) -->
+<rect class="fill-error" fill-opacity="0.5" height="35" rx="1" width="30" x="360" y="165"></rect>
+<rect class="fill-error" fill-opacity="0.8" height="80" rx="1" width="30" x="395" y="120"></rect>
+<rect class="fill-error" fill-opacity="0.95" height="115" rx="1" width="30" x="430" y="85"></rect>
+<!-- Threshold Cutoff Line (0.42) -->
+<line class="text-primary-container" stroke="currentColor" stroke-dasharray="4 3" stroke-width="2" x1="240" x2="240" y1="25" y2="200"></line>
+<polygon class="fill-primary-container" points="236,25 244,25 240,32"></polygon>
+<text class="fill-primary-container text-[11px] font-mono font-bold" x="248" y="38">OPERATING CUTOFF (τ = 0.42)</text>
+<!-- Annotations inside histogram -->
+<text class="fill-secondary text-[10px] font-mono font-semibold" text-anchor="middle" x="95" y="24">14k+ Benign Noise Flocks</text>
+<text class="fill-error text-[10px] font-mono font-semibold" text-anchor="middle" x="430" y="72">Verified High Threat</text>
+<!-- Labels -->
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="45" y="216">0.05</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="130" y="216">0.20</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="240" y="216">0.42</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="345" y="216">0.70</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="middle" x="445" y="216">0.95</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="25" y="200">0</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="25" y="115">5k</text>
+<text class="fill-outline text-[10px] font-mono" text-anchor="end" x="25" y="35">10k</text>
+</svg>
+<div class="flex items-center justify-between w-full mt-2 pt-2 px-space-xs font-telemetry-sm text-telemetry-sm text-on-surface-variant">
+<span>AI Risk Score Histogram [0.0 → 1.0]</span>
+<span class="text-tertiary">Precision: 92.4% | Recall: 100.0%</span>
+</div>
+</div>
+<!-- Operational Disclaimer Card -->
+<div class="bg-surface-container-low/80 p-space-sm rounded-lg flex items-start gap-space-xs text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container shrink-0 mt-0.5">info</span>
+<p class="font-body-sm text-body-sm leading-snug">
+<strong class="text-on-surface">Scientific Notice:</strong> AI risk scoring serves as an intelligent prioritization sieve. Definitive maneuver approval requires full 6×6 covariance propagation and numerical Foster integration.
+        </p>
+</div>
+</div>
+</section>
+<!-- Model Explainability & Feature Attribution (TreeSHAP & Local Waterfall) -->
+<section class="bg-surface-container rounded-xl p-space-md lg:p-space-lg shadow-xl space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-xs">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Global &amp; Local Feature Attribution (TreeSHAP)</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Quantifying feature contribution to collision risk scoring across 14,892 screened orbital encounters</p>
+</div>
+<div class="flex items-center gap-space-xs font-telemetry-sm text-telemetry-sm text-outline">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-primary-container"></span> Covariance</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-secondary"></span> Geometry</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-tertiary"></span> Dynamics</span>
+</div>
+</div>
+<!-- Dual Sub-grid: Left Global SHAP Bars / Right Local Waterfall -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-space-md">
+<!-- Left: Global Top-7 SHAP Ranking (7 cols) -->
+<div class="xl:col-span-7 bg-surface-container-low rounded-lg p-space-md space-y-space-sm">
+<div class="flex items-center justify-between pb-1 text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<span>Predictive Feature Metric</span>
+<span>Mean |SHAP Value| (Impact)</span>
+</div>
+<!-- SHAP Item 1 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">1. Covariance Determinant (det Σ) / Position Uncertainty</span>
+<span class="text-primary-container font-mono">+34.2%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 100%"></div>
+</div>
+</div>
+<!-- SHAP Item 2 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">2. B-Plane Miss Distance (d_B)</span>
+<span class="text-primary-container font-mono">+28.6%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary-container/85 h-full rounded-full" style="width: 83.6%"></div>
+</div>
+</div>
+<!-- SHAP Item 3 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">3. Combined Hard-Body Radius (HBR Envelope)</span>
+<span class="text-secondary font-mono">+16.4%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 48.0%"></div>
+</div>
+</div>
+<!-- SHAP Item 4 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">4. Atmospheric Drag Error Margin (ΔB* / F10.7 Solar Flux)</span>
+<span class="text-tertiary font-mono">+12.1%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary h-full rounded-full" style="width: 35.3%"></div>
+</div>
+</div>
+<!-- SHAP Item 5 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">5. Solar Radiation Pressure Coeff Variance (ΔC_R)</span>
+<span class="text-tertiary font-mono">+8.7%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-tertiary/75 h-full rounded-full" style="width: 25.4%"></div>
+</div>
+</div>
+<!-- SHAP Item 6 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">6. Relative Velocity Vector (V_rel at TCA)</span>
+<span class="text-on-surface-variant font-mono">+6.2%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-on-surface-variant h-full rounded-full" style="width: 18.1%"></div>
+</div>
+</div>
+<!-- SHAP Item 7 -->
+<div class="space-y-1">
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-on-surface font-semibold">7. TLE Age / Time-to-Encounter Propagation Span</span>
+<span class="text-outline font-mono">+4.8%</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 14.0%"></div>
+</div>
+</div>
+</div>
+<!-- Right: Local Waterfall Case Study (5 cols) -->
+<div class="xl:col-span-5 bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between space-y-space-md">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase tracking-wider">LOCAL SHAP EXPLAINABILITY</span>
+<span class="px-2 py-0.5 rounded bg-error/15 text-error font-telemetry-sm text-telemetry-sm font-semibold">CRITICAL SAMPLE</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mt-1">Conjunction #CA-2025-0891</h3>
+<p class="font-telemetry-sm text-telemetry-sm text-primary">STARLINK-4112 vs. COSMOS 2251 DEB</p>
+</div>
+<!-- Step-by-Step Feature Attribution Stack -->
+<div class="space-y-2 font-telemetry-sm text-telemetry-sm">
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<span class="text-on-surface-variant">Baseline Model Expectation E[f(x)]</span>
+<span class="text-outline font-mono">0.042</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div>
+<span class="text-error font-medium block">d_B = 184 m (Sub-200m Miss)</span>
+<span class="text-outline text-[10px]">Miss Distance In-Plane Breach</span>
+</div>
+<span class="text-error font-mono font-bold">+0.480</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div>
+<span class="text-error font-medium block">Secondary TLE Age &gt; 42h</span>
+<span class="text-outline text-[10px]">Covariance Growth Penalty</span>
+</div>
+<span class="text-error font-mono font-bold">+0.220</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div>
+<span class="text-error font-medium block">Orthogonal V_rel = 14.28 km/s</span>
+<span class="text-outline text-[10px]">Hypervelocity Encounter Angle</span>
+</div>
+<span class="text-error font-mono font-bold">+0.142</span>
+</div>
+<div class="flex items-center justify-between p-2 rounded bg-surface-container">
+<div>
+<span class="text-tertiary font-medium block">Combined HBR = 5.05 m</span>
+<span class="text-outline text-[10px]">Geometric Cross-section Reduction</span>
+</div>
+<span class="text-tertiary font-mono font-bold">-0.060</span>
+</div>
+</div>
+<!-- Waterfall Result Footer -->
+<div class="p-space-sm rounded bg-surface-container-high flex items-center justify-between">
+<div>
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">FINAL COMPOSITE SCORE</span>
+<span class="font-headline-md text-headline-md font-bold text-error">0.824 (TIER 1 CRITICAL)</span>
+</div>
+<span class="material-symbols-outlined text-[28px] text-error">warning</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Conjunction Queue Assessment Table -->
+<section class="bg-surface-container rounded-xl p-space-md lg:p-space-lg shadow-xl space-y-space-md">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Ranked Conjunction Screening Queue</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Candidate conjunctions prioritized by composite AI Risk Score alongside physics-based collision metrics</p>
+</div>
+<!-- Filter Controls Strip -->
+<div class="flex flex-wrap items-center gap-1.5 bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md font-semibold">All (84)</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md">Critical Tier (&gt;0.70)</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md">Watch (0.30 - 0.70)</button>
+<button class="px-3 py-1 rounded text-on-surface-variant hover:text-on-surface font-label-md text-label-md">High Uncertainty (OOD)</button>
+</div>
+</div>
+<!-- Data Table Container -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-low text-outline font-label-sm text-label-sm uppercase tracking-wider">
+<tr>
+<th class="py-3 px-space-sm">Event ID</th>
+<th class="py-3 px-space-sm">Object Pair (Primary vs Secondary)</th>
+<th class="py-3 px-space-sm">AI Risk Score</th>
+<th class="py-3 px-space-sm">Physics Metric (Pc / Miss)</th>
+<th class="py-3 px-space-sm">Primary Risk Driver (SHAP)</th>
+<th class="py-3 px-space-sm">Priority Tier</th>
+<th class="py-3 px-space-sm">Covariance Realism</th>
+<th class="py-3 px-space-sm text-right">Recommended Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low/50">
+<!-- Row 1: Critical -->
+<tr class="bg-error/10 hover:bg-error/15 transition-colors">
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm font-semibold text-primary">#CA-2025-0891</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">STARLINK-4112</div>
+<div class="text-outline font-telemetry-sm text-telemetry-sm">COSMOS 2251 DEB (#33789)</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-md text-telemetry-md font-bold text-error">0.824</span>
+<span class="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden inline-block">
+<span class="bg-error h-full block" style="width: 82.4%"></span>
+</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm">
+<div class="text-on-surface font-semibold">Pc: 4.12e-4</div>
+<div class="text-outline">Miss: 184 m (2D Foster)</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="text-on-surface">B-Plane Offset + High V_rel</span>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error text-on-error font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                CRITICAL
+              </span>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm text-tertiary">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Valid 6x6 Full Cov
+              </span>
+</td>
+<td class="py-3 px-space-sm text-right">
+<button class="px-3 py-1 rounded bg-error text-on-error font-label-md text-label-md font-semibold hover:bg-error/90 transition-colors">
+                Simulate CAM Burn
+              </button>
+</td>
+</tr>
+<!-- Row 2: Watch -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm font-semibold text-primary">#CA-2025-0887</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">ONEWEB-0184</div>
+<div class="text-outline font-telemetry-sm text-telemetry-sm">SL-8 DEBRIS (#14201)</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-md text-telemetry-md font-bold text-secondary">0.582</span>
+<span class="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden inline-block">
+<span class="bg-secondary h-full block" style="width: 58.2%"></span>
+</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm">
+<div class="text-on-surface font-semibold">Pc: 2.84e-5</div>
+<div class="text-outline">Miss: 1.24 km</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="text-on-surface">Along-track Drag Dispersion</span>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/20 text-secondary font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                WATCH
+              </span>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm text-tertiary">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Valid 6x6 Full Cov
+              </span>
+</td>
+<td class="py-3 px-space-sm text-right">
+<button class="px-3 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary transition-colors">
+                Task Radar Sensor
+              </button>
+</td>
+</tr>
+<!-- Row 3: Alert / Missing Covariance OOD -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm font-semibold text-primary">#CA-2025-0882</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">STARLINK-3309</div>
+<div class="text-error font-telemetry-sm text-telemetry-sm">UNCATALOGED (#99401)</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-md text-telemetry-md font-bold text-error">0.710</span>
+<span class="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden inline-block">
+<span class="bg-error h-full block" style="width: 71.0%"></span>
+</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm">
+<div class="text-error font-semibold">Pc: N/A (Missing Cov)</div>
+<div class="text-outline">Miss: ~820 m</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="text-on-surface">Sparse Observation Arc</span>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-error/20 text-error font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                ALERT
+              </span>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm text-outline">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> Synthetic Proxy Cov
+              </span>
+</td>
+<td class="py-3 px-space-sm text-right">
+<button class="px-3 py-1 rounded bg-primary-container text-on-primary font-label-md text-label-md font-semibold hover:bg-primary transition-colors">
+                Priority Tracking
+              </button>
+</td>
+</tr>
+<!-- Row 4: Routine ISS Encounter -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm font-semibold text-primary">#CA-2025-0879</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">ISS (ZARYA)</div>
+<div class="text-outline font-telemetry-sm text-telemetry-sm">CZ-4C DEBRIS (#41208)</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-md text-telemetry-md font-bold text-tertiary">0.142</span>
+<span class="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden inline-block">
+<span class="bg-tertiary h-full block" style="width: 14.2%"></span>
+</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm">
+<div class="text-on-surface font-semibold">Pc: &lt; 1.0e-7</div>
+<div class="text-outline">Miss: 3.61 km</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="text-on-surface">Distant Radial Separation</span>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-tertiary/15 text-tertiary font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                ROUTINE
+              </span>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm text-tertiary">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Valid 6x6 Full Cov
+              </span>
+</td>
+<td class="py-3 px-space-sm text-right">
+<span class="font-telemetry-sm text-telemetry-sm text-outline">Nominal Monitor</span>
+</td>
+</tr>
+<!-- Row 5: Watch Landsat-9 -->
+<tr class="bg-surface-container-low/40 hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm font-semibold text-primary">#CA-2025-0874</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">LANDSAT-9</div>
+<div class="text-outline font-telemetry-sm text-telemetry-sm">FENGYUN 1C DEB (#29810)</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="flex items-center gap-2">
+<span class="font-telemetry-md text-telemetry-md font-bold text-secondary">0.438</span>
+<span class="w-16 bg-surface-container h-1.5 rounded-full overflow-hidden inline-block">
+<span class="bg-secondary h-full block" style="width: 43.8%"></span>
+</span>
+</div>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm">
+<div class="text-on-surface font-semibold">Pc: 8.70e-7</div>
+<div class="text-outline">Miss: 1.89 km</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="text-on-surface">High Inclination Crossing</span>
+</td>
+<td class="py-3 px-space-sm">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary/20 text-secondary font-label-sm text-label-sm font-bold uppercase tracking-wider">
+                WATCH
+              </span>
+</td>
+<td class="py-3 px-space-sm font-telemetry-sm text-telemetry-sm text-tertiary">
+<span class="flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Valid 6x6 Full Cov
+              </span>
+</td>
+<td class="py-3 px-space-sm text-right">
+<button class="px-3 py-1 rounded bg-surface-container-high text-on-surface font-label-md text-label-md hover:text-primary transition-colors">
+                Ephemeris Refresh
+              </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Model Limitations, Out-of-Distribution Warning & Scientific Disclosure -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- OOD Warning Card -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-lg flex flex-col justify-between space-y-space-sm">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[22px]">electrical_services</span>
+<h3 class="font-headline-sm text-headline-sm uppercase tracking-wide">Out-of-Distribution Sentinel Guardrails</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        The model continuously screens for space weather extremes and covariance degeneration. When solar flux indices breach nominal regimes (<span class="font-mono text-on-surface">Kp &gt; 7, F10.7 &gt; 200 sfu</span>), density models undergo severe non-linear perturbations. Such events trigger an automatic epistemic uncertainty alert, downgrading ML certitude.
+      </p>
+<div class="p- space-xs flex items-center justify-between bg-surface-container-low rounded font-telemetry-sm text-telemetry-sm text-outline">
+<span>CURRENT SOLAR Kp: 3.2 (NOMINAL)</span>
+<span class="text-tertiary">OOD SAFETY INTERLOCK: ARMED</span>
+</div>
+</div>
+<!-- Scientific Transparency Notice -->
+<div class="bg-surface-container rounded-xl p-space-md shadow-lg flex flex-col justify-between space-y-space-sm">
+<div class="flex items-center gap-space-xs text-primary">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+<h3 class="font-headline-sm text-headline-sm uppercase tracking-wide">Scientific Transparency &amp; Flight Rules</h3>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        AI Risk Scores are empirical classification heuristics derived from historical Conjunction Data Messages (CDMs). They are designed strictly to prevent alarm fatigue and optimize flight director triage. <span class="text-primary font-medium">Under standard flight rules, propulsive maneuver execution remains bound to deterministic covariance analysis and Akella-Foster integrations.</span>
+</p>
+<div class="p- space-xs flex items-center justify-between bg-surface-container-low rounded font-telemetry-sm text-telemetry-sm text-outline">
+<span>COMPLIANCE: NASA SP-20205011018 // ESA ECSS-E-ST-10-04C</span>
+<span class="text-primary">AUDITED</span>
+</div>
+</div>
+</section>
+</div></main></div><script src="../runtime-config.js?v=1" defer></script><script src="../data/dev-fixtures.js?v=1" defer></script><script src="../data-layer.js?v=2" defer></script><script src="../data-bindings.js?v=13" defer></script><script src="../app.js?v=20" defer></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+

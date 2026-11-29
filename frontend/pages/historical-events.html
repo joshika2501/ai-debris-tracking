@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<script src="../route-entry.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#48dead", "on-secondary-fixed": "#00174b", "on-primary-container": "#00586b", "outline": "#859398", "tertiary-container": "#43daaa", "on-error-container": "#ffdad6", "on-tertiary-container": "#005c43", "on-tertiary-fixed": "#002116", "on-secondary": "#002a77", "secondary-fixed-dim": "#b4c5ff", "error": "#ffb4ab", "on-tertiary": "#003828", "surface": "#061423", "secondary": "#b4c5ff", "surface-tint": "#37d7ff", "tertiary-fixed": "#6afbc9", "surface-container-high": "#1d2b3b", "primary-fixed": "#b3ebff", "error-container": "#93000a", "on-surface-variant": "#bbc9ce", "surface-container": "#132030", "primary": "#a8e9ff", "surface-dim": "#061423", "on-secondary-container": "#c8d3ff", "on-primary-fixed-variant": "#004e5f", "primary-fixed-dim": "#37d7ff", "primary-container": "#21d4fd", "on-tertiary-fixed-variant": "#00513b", "background": "#061423", "on-error": "#690005", "surface-container-highest": "#283646", "outline-variant": "#3c494e", "on-background": "#d5e4f9", "surface-variant": "#283646", "surface-bright": "#2d3a4b", "inverse-primary": "#00677d", "surface-container-lowest": "#020f1e", "secondary-container": "#0051d5", "inverse-surface": "#d5e4f9", "on-primary-fixed": "#001f27", "inverse-on-surface": "#243142", "surface-container-low": "#0e1c2c", "on-primary": "#003642", "on-surface": "#d5e4f9", "secondary-fixed": "#dbe1ff", "tertiary": "#66f7c5", "on-secondary-fixed-variant": "#003ea7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2rem", "gutter": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "telemetry-md": [ "monospace" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "telemetry-sm": [ "monospace" ], "label-md": [ "Inter" ], "headline-xl-mobile": [ "Space Grotesk" ], "headline-xl": [ "Space Grotesk" ], "label-sm": [ "Inter" ], "telemetry-lg": [ "monospace" ], "headline-sm": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ], "body-lg": [ "Inter" ] }, "fontSize": { "telemetry-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "headline-lg": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "telemetry-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "telemetry-lg": [ "16px", { "lineHeight": "22px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "headline-sm": [ "16px", { "lineHeight": "22px", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "26px", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside data-global-navigation aria-label="Primary navigation"></aside><div class="pl-64"><header data-global-top-navigation data-page-title="SPACE SITUATIONAL AWARENESS"></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- TOP CONTROL HUD & ARCHIVE SELECTOR BAR -->
+<section class="w-full bg-surface-container-lowest px-space-lg py-space-md shadow-md">
+<div class="flex flex-col 2xl:flex-row 2xl:items-center justify-between gap-space-md">
+<!-- Title & Category Filter Badges -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-telemetry-sm text-telemetry-sm uppercase tracking-widest text-primary-container font-semibold bg-surface-container px-2 py-0.5 rounded">ARCHIVE DATABASE // REV 2025.4</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">SGP4 HISTORICAL CORPUS: 18 ACCREDITED INCIDENTS</span>
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-surface-container-high text-tertiary font-telemetry-sm text-telemetry-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+            CATALOG INTEGRITY: VERIFIED (USSPACECOM / ESA DISCOS)
+          </span>
+</div>
+<div class="flex items-center gap-2 overflow-x-auto pt-1 pb-0.5 no-scrollbar">
+<button class="px-space-sm py-1 rounded bg-primary-container text-on-primary-container font-headline-sm text-headline-sm font-semibold whitespace-nowrap shadow-sm">
+            All Historical Events (18)
+          </button>
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm transition-all whitespace-nowrap">
+            Catastrophic Collisions (4)
+          </button>
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm transition-all whitespace-nowrap">
+            ASAT Interceptions (5)
+          </button>
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm transition-all whitespace-nowrap">
+            Battery/Propellant Ruptures (7)
+          </button>
+<button class="px-space-sm py-1 rounded bg-surface-container text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-headline-sm text-headline-sm transition-all whitespace-nowrap">
+            Anomalous Fragments (2)
+          </button>
+</div>
+</div>
+<!-- Tactical Filtering & Archive Operations -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<div class="flex items-center bg-surface-container rounded px-2.5 py-1.5 gap-2">
+<span class="material-symbols-outlined text-outline text-[16px]">tune</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase">ERA:</span>
+<select class="bg-transparent font-telemetry-sm text-telemetry-sm text-on-surface focus:outline-none cursor-pointer">
+<option class="bg-surface-container-high">1960 — Present</option>
+<option class="bg-surface-container-high">2000 — 2010 (Peak LEO ASAT/Collisions)</option>
+<option class="bg-surface-container-high">2011 — 2025 (Mega-constellation Era)</option>
+</select>
+</div>
+<div class="flex items-center bg-surface-container rounded px-2.5 py-1.5 gap-2">
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase">REGIME:</span>
+<select class="bg-transparent font-telemetry-sm text-telemetry-sm text-on-surface focus:outline-none cursor-pointer">
+<option class="bg-surface-container-high">LEO (160 - 2,000 km)</option>
+<option class="bg-surface-container-high">MEO (Navigation Bands)</option>
+<option class="bg-surface-container-high">GEO (Geostationary Arc)</option>
+</select>
+</div>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 rounded bg-surface-container text-secondary hover:text-primary hover:bg-surface-container-high font-telemetry-sm text-telemetry-sm font-semibold transition-all">
+<span class="material-symbols-outlined text-[16px]">file_download</span>
+<span>EXPORT DOSSIER (PDF)</span>
+</button>
+<button class="flex items-center gap-1.5 px-space-sm py-1.5 rounded bg-surface-container text-primary hover:bg-surface-container-high font-telemetry-sm text-telemetry-sm font-semibold transition-all">
+<span class="material-symbols-outlined text-[16px]">dataset</span>
+<span>HISTORICAL TLE CORPUS</span>
+</button>
+</div>
+</div>
+</section>
+<!-- 4 HIGH-DENSITY KEY HISTORICAL METRICS -->
+<section class="w-full px-space-lg py-space-md grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md bg-surface">
+<!-- Metric 1 -->
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-primary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">TOTAL TRACKED FRAGMENTS</span>
+<span class="material-symbols-outlined text-primary text-[20px]">scatter_plot</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl text-primary font-bold tracking-tight">14,820</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">Cataloged &gt;10cm pieces across 18 landmark breakups</p>
+</div>
+<div class="flex items-center justify-between text-telemetry-sm font-telemetry-sm pt-space-xs">
+<span class="text-tertiary">Cosmos 2251: 1,668</span>
+<span class="text-outline">Fengyun-1C: 3,537</span>
+</div>
+</div>
+<!-- Metric 2 -->
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-secondary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">ACTIVE PERSISTENT ON-ORBIT</span>
+<span class="material-symbols-outlined text-secondary text-[20px]">orbit</span>
+</div>
+<div class="my-space-sm">
+<div class="flex items-baseline gap-2">
+<div class="font-headline-xl text-headline-xl text-secondary font-bold tracking-tight">68.4%</div>
+<span class="font-telemetry-md text-telemetry-md text-on-surface-variant">(10,137 pieces)</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-2">
+<div class="bg-secondary h-full rounded-full" style="width: 68.4%"></div>
+</div>
+</div>
+<div class="flex items-center justify-between text-telemetry-sm font-telemetry-sm pt-space-xs text-on-surface-variant">
+<span>Decayed / De-orbited: 4,683</span>
+<span class="text-tertiary-container font-semibold">Residency: Extended</span>
+</div>
+</div>
+<!-- Metric 3 -->
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">PEAK SPATIAL FLUX ZONE</span>
+<span class="material-symbols-outlined text-error text-[20px]">warning</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl text-error font-bold tracking-tight">540 – 850 km</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">LEO collision probability dense band (789 km focal epicenter)</p>
+</div>
+<div class="flex items-center justify-between text-telemetry-sm font-telemetry-sm pt-space-xs text-on-surface-variant">
+<span class="text-error font-semibold">Kessler Critical Threshold: Near</span>
+<span class="text-outline">SSO Clustered</span>
+</div>
+</div>
+<!-- Metric 4 -->
+<div class="p-space-md rounded bg-surface-container-low flex flex-col justify-between shadow-sm relative overflow-hidden group">
+<div class="absolute -right-4 -bottom-4 w-24 h-24 bg-tertiary/5 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline">MEAN RESIDUAL LIFETIME</span>
+<span class="material-symbols-outlined text-tertiary text-[20px]">timelapse</span>
+</div>
+<div class="my-space-sm">
+<div class="font-headline-xl text-headline-xl text-tertiary font-bold tracking-tight">35 – 120+ yrs</div>
+<p class="font-telemetry-sm text-telemetry-sm text-on-surface-variant mt-1">For fragmentation ejecta with apogees exceeding 750 km</p>
+</div>
+<div class="flex items-center justify-between text-telemetry-sm font-telemetry-sm pt-space-xs text-on-surface-variant">
+<span>Atmospheric Drag: Minimal</span>
+<span class="text-primary font-semibold">BSTAR: ~0.00012</span>
+</div>
+</div>
+</section>
+<!-- FEATURED CASE STUDY: COSMOS-2251 & IRIDIUM-33 INTERACTIVE FORENSIC REPLAY -->
+<section class="w-full px-space-lg pb-space-lg space-y-space-md">
+<!-- Header of Case File -->
+<div class="bg-surface-container-lowest rounded-t p-space-md shadow-md">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm">
+<div class="space-y-1">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-telemetry-sm text-telemetry-sm font-semibold tracking-wider uppercase">
+              CRITICAL HYPERVELOCITY IMPACT
+            </span>
+<span class="font-telemetry-md text-telemetry-md text-primary font-bold">
+              CASE FILE #HE-2009-0210 // IRIDIUM 33 vs COSMOS 2251
+            </span>
+<span class="text-outline font-telemetry-sm text-telemetry-sm">| NORAD #24946 x #22675</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Forensic reconstruction of humanity's first accidental hypervelocity satellite-to-satellite collision above the Taymyr Peninsula, Siberia.
+          </p>
+</div>
+<!-- Telemetry Summary Badges -->
+<div class="flex items-center gap-2 flex-wrap font-telemetry-sm text-telemetry-sm">
+<div class="bg-surface-container px-2.5 py-1 rounded">
+<span class="text-outline">IMPACT ALT: </span><span class="text-primary font-semibold">789.2 km</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1 rounded">
+<span class="text-outline">REL. VELOCITY: </span><span class="text-error font-semibold">11.65 km/s</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1 rounded">
+<span class="text-outline">CROSSING ANGLE: </span><span class="text-secondary font-semibold">102.7°</span>
+</div>
+<div class="bg-surface-container px-2.5 py-1 rounded">
+<span class="text-outline">KINETIC YIELD: </span><span class="text-tertiary font-semibold">42.6 GJ</span>
+</div>
+</div>
+</div>
+<!-- Retrospective Replay Scrubber HUD -->
+<div class="mt-space-md p-space-sm rounded bg-surface-container-low">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-sm mb-space-sm">
+<div class="flex items-center gap-space-sm">
+<button class="w-8 h-8 rounded bg-primary-container text-on-primary-container flex items-center justify-center hover:opacity-90 transition-opacity" id="replayPlayBtn">
+<span class="material-symbols-outlined text-[18px]">play_arrow</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">replay_10</span>
+</button>
+<button class="w-8 h-8 rounded bg-surface-container text-on-surface-variant hover:text-on-surface flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-[18px]">forward_10</span>
+</button>
+<div class="flex items-center gap-1 font-telemetry-sm text-telemetry-sm bg-surface-container px-2 py-1 rounded text-primary">
+<span class="text-outline">RATE:</span>
+<button class="px-1 font-bold text-primary">1x</button>
+<span class="text-outline-variant">/</span>
+<button class="px-1 text-on-surface-variant hover:text-on-surface">100x</button>
+<span class="text-outline-variant">/</span>
+<button class="px-1 text-on-surface-variant hover:text-on-surface">10,000x</button>
+</div>
+</div>
+<!-- Current Scrubbed Timestamp -->
+<div class="flex items-center gap-space-sm font-telemetry-sm text-telemetry-sm">
+<span class="text-outline">RECONSTRUCTED TIMELINE EPOCH:</span>
+<span class="text-primary font-bold px-2 py-0.5 rounded bg-surface-container" id="activeScrubLabel">TCA: IMPACT (2009-02-10 16:56:00 UTC)</span>
+</div>
+</div>
+<!-- Custom Scrubber Slider with Stage Notches -->
+<div class="space-y-2">
+<input class="w-full accent-primary-container h-1.5 bg-surface-container rounded-lg cursor-pointer" id="timelineScrubber" max="5" min="0" step="1" type="range" value="2"/>
+<div class="grid grid-cols-6 text-center font-telemetry-sm text-telemetry-sm text-outline">
+<button class="text-left hover:text-primary transition-colors" onclick="setScrubber(0)">T - 24h<br/><span class="text-[10px] text-on-surface-variant">Pre-Encounter</span></button>
+<button class="hover:text-primary transition-colors" onclick="setScrubber(1)">T - 02h<br/><span class="text-[10px] text-on-surface-variant">Final TLE</span></button>
+<button class="text-primary font-bold hover:text-primary transition-colors" onclick="setScrubber(2)">TCA (0.0s)<br/><span class="text-[10px] text-error">Impact Point</span></button>
+<button class="hover:text-primary transition-colors" onclick="setScrubber(3)">T + 1h<br/><span class="text-[10px] text-on-surface-variant">B-Plane Ejection</span></button>
+<button class="hover:text-primary transition-colors" onclick="setScrubber(4)">T + 30d<br/><span class="text-[10px] text-on-surface-variant">Toroidal Ring</span></button>
+<button class="text-right hover:text-primary transition-colors" onclick="setScrubber(5)">T + 16yr<br/><span class="text-[10px] text-on-surface-variant">Present Day</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- DUAL VISUALIZER: FORENSIC ENCOUNTER GEOMETRY & INTERACTIVE GABBARD DIAGRAM -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-md">
+<!-- LEFT: Encounter Geometry HUD (7 Cols) -->
+<div class="lg:col-span-7 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[18px]">file_download_done</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">FORENSIC ENCOUNTER VECTOR &amp; MISS-DISTANCE GEOMETRY</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-tertiary bg-surface-container px-2 py-0.5 rounded">B-PLANE FRAME (RTN)</span>
+</div>
+<!-- Encounter Vector Canvas Simulator via Scalable SVG -->
+<div class="relative w-full h-[360px] bg-surface-container-lowest rounded overflow-hidden flex items-center justify-center p-space-sm">
+<!-- Background Grid & Reticle -->
+<svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<pattern height="40" id="grid" patternunits="userSpaceOnUse" width="40">
+<path class="text-outline-variant" d="M 40 0 L 0 0 0 40" fill="none" stroke="currentColor" stroke-width="0.5"></path>
+</pattern>
+</defs>
+<rect fill="url(#grid)" height="100%" width="100%"></rect>
+<circle class="text-primary-container" cx="50%" cy="50%" fill="none" r="90" stroke="currentColor" stroke-dasharray="3 3" stroke-width="1"></circle>
+<circle class="text-outline" cx="50%" cy="50%" fill="none" r="150" stroke="currentColor" stroke-dasharray="2 4" stroke-width="0.75"></circle>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="50%" x2="50%" y1="0" y2="100%"></line>
+<line class="text-outline-variant" stroke="currentColor" stroke-width="1" x1="0" x2="100%" y1="50%" y2="50%"></line>
+</svg>
+<!-- Interactive Trajectory Diagram -->
+<div class="relative w-full h-full max-w-[540px] max-h-[340px] flex items-center justify-center">
+<!-- Iridium-33 Vector Line (Cyan) -->
+<svg class="absolute inset-0 w-full h-full" fill="none" viewbox="0 0 500 320" xmlns="http://www.w3.org/2000/svg">
+<!-- Iridium Track: 86.4° inclination descending -->
+<path d="M 70,20 L 250,160 L 430,300" stroke="#21D4FD" stroke-dasharray="6 3" stroke-width="2"></path>
+<!-- Cosmos Track: 74.0° inclination ascending -->
+<path d="M 420,20 L 250,160 L 80,300" stroke="#FF5263" stroke-dasharray="6 3" stroke-width="2"></path>
+<!-- Collision Flash / Kinetic Blast Ring -->
+<circle class="animate-ping" cx="250" cy="160" fill="rgba(255, 82, 99, 0.2)" r="16" stroke="#FF5263" stroke-width="1.5" style="animation-duration: 2.5s;"></circle>
+<circle cx="250" cy="160" fill="#FF5263" r="6"></circle>
+<!-- Ejection Cloud Plumes -->
+<circle cx="270" cy="140" fill="#21D4FD" opacity="0.9" r="2.5"></circle>
+<circle cx="290" cy="125" fill="#21D4FD" opacity="0.7" r="2"></circle>
+<circle cx="310" cy="110" fill="#21D4FD" opacity="0.6" r="1.5"></circle>
+<circle cx="230" cy="175" fill="#FF5263" opacity="0.9" r="3"></circle>
+<circle cx="210" cy="195" fill="#FF5263" opacity="0.7" r="2"></circle>
+<circle cx="180" cy="225" fill="#FF5263" opacity="0.5" r="1.5"></circle>
+<circle cx="280" cy="180" fill="#b4c5ff" opacity="0.8" r="2"></circle>
+<circle cx="220" cy="135" fill="#b4c5ff" opacity="0.8" r="2"></circle>
+<!-- Impact Point Annotation -->
+<text fill="#ffb4ab" font-family="monospace" font-size="11" font-weight="bold" x="260" y="152">TCA 0.0s [POINT CONTACT]</text>
+<!-- Object 1 Tag -->
+<text fill="#21D4FD" font-family="monospace" font-size="11" font-weight="600" x="75" y="40">IRIDIUM 33 (776 kg)</text>
+<text fill="#859398" font-family="monospace" font-size="10" x="75" y="55">V_vec: 7.46 km/s | Inc: 86.4°</text>
+<!-- Object 2 Tag -->
+<text fill="#FF5263" font-family="monospace" font-size="11" font-weight="600" x="310" y="40">COSMOS 2251 (900 kg)</text>
+<text fill="#859398" font-family="monospace" font-size="10" x="310" y="55">V_vec: 7.47 km/s | Inc: 74.0°</text>
+</svg>
+</div>
+<!-- Bottom Coordinates Overlay -->
+<div class="absolute bottom-2 left-3 right-3 flex items-center justify-between font-telemetry-sm text-telemetry-sm text-outline bg-surface-container-low/90 backdrop-blur px-2.5 py-1 rounded">
+<span>GEO LAT: 72°31' N | LON: 97°54' E (Taimyr)</span>
+<span class="text-tertiary font-semibold">ESTIMATED MISS-DISTANCE (T-24h TLE): 584m</span>
+<span>RELATIVE VEL: 11.648 km/s</span>
+</div>
+</div>
+<!-- Forensic Details Sub-strip -->
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-space-sm pt-space-sm mt-space-xs text-telemetry-sm font-telemetry-sm">
+<div class="p-2 rounded bg-surface-container">
+<span class="text-outline block text-[10px] uppercase">Iridium Mass Dispersed</span>
+<span class="text-primary font-bold">560 kg (&gt;72%)</span>
+</div>
+<div class="p-2 rounded bg-surface-container">
+<span class="text-outline block text-[10px] uppercase">Cosmos Mass Dispersed</span>
+<span class="text-error font-bold">810 kg (&gt;90%)</span>
+</div>
+<div class="p-2 rounded bg-surface-container">
+<span class="text-outline block text-[10px] uppercase">Peak Ejecta Delta-V</span>
+<span class="text-secondary font-bold">±840 m/s</span>
+</div>
+<div class="p-2 rounded bg-surface-container">
+<span class="text-outline block text-[10px] uppercase">SSN Sensor Tracks</span>
+<span class="text-tertiary font-bold">114,200 Passes</span>
+</div>
+</div>
+</div>
+<!-- RIGHT: Interactive Gabbard Diagram (5 Cols) -->
+<div class="lg:col-span-5 bg-surface-container-low rounded p-space-md shadow-md flex flex-col justify-between">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[18px]">query_stats</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold">GABBARD DIAGRAM FORENSICS</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-outline bg-surface-container px-2 py-0.5 rounded">ALT vs PERIOD</span>
+</div>
+<!-- Gabbard Plot Inline SVG (Characteristic 'X' Shape of Fragment Clouds) -->
+<div class="relative w-full h-[360px] bg-surface-container-lowest rounded p-space-sm flex flex-col justify-between">
+<div class="flex items-center justify-between font-telemetry-sm text-telemetry-sm">
+<span class="text-outline">ALTITUDE (km)</span>
+<div class="flex items-center gap-3">
+<span class="flex items-center gap-1 text-[11px] text-error"><span class="w-2 h-2 rounded-full bg-error inline-block"></span>Cosmos (1,668)</span>
+<span class="flex items-center gap-1 text-[11px] text-primary"><span class="w-2 h-2 rounded-full bg-primary inline-block"></span>Iridium (628)</span>
+</div>
+</div>
+<svg class="w-full h-64 overflow-visible" fill="none" viewbox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+<!-- Grid Lines -->
+<line stroke="#3c494e" stroke-dasharray="2 4" stroke-width="0.5" x1="40" x2="350" y1="20" y2="20"></line>
+<line stroke="#3c494e" stroke-dasharray="2 4" stroke-width="0.5" x1="40" x2="350" y1="70" y2="70"></line>
+<line stroke="#3c494e" stroke-dasharray="2 4" stroke-width="0.5" x1="40" x2="350" y1="120" y2="120"></line>
+<line stroke="#3c494e" stroke-dasharray="2 4" stroke-width="0.5" x1="40" x2="350" y1="170" y2="170"></line>
+<!-- Y Axis Ticks (Altitude km) -->
+<text fill="#859398" font-family="monospace" font-size="9" text-anchor="end" x="32" y="24">1600</text>
+<text fill="#859398" font-family="monospace" font-size="9" text-anchor="end" x="32" y="74">1200</text>
+<text fill="#859398" font-family="monospace" font-size="9" text-anchor="end" x="32" y="124">800</text>
+<text fill="#859398" font-family="monospace" font-size="9" text-anchor="end" x="32" y="174">400</text>
+<!-- Parent Objects Original Intersection Point (Period ~100.5 min, Alt 789 km) -->
+<!-- Apogee Arm (Right upward slanting) -->
+<path d="M 60,140 Q 180,122 340,30" opacity="0.6" stroke="#ffb4ab" stroke-width="1.2"></path>
+<!-- Perigee Arm (Left downward slanting) -->
+<path d="M 60,195 Q 180,122 340,118" opacity="0.6" stroke="#ffdad6" stroke-width="1.2"></path>
+<!-- Characteristic Fragment Cloud Scatter Dots (Cosmos - Reddish) -->
+<circle cx="180" cy="122" fill="#FF5263" r="3.5"></circle>
+<circle cx="195" cy="105" fill="#FF5263" opacity="0.8" r="2"></circle>
+<circle cx="210" cy="90" fill="#FF5263" opacity="0.8" r="1.5"></circle>
+<circle cx="235" cy="72" fill="#FF5263" opacity="0.7" r="2"></circle>
+<circle cx="260" cy="55" fill="#FF5263" opacity="0.6" r="1.5"></circle>
+<circle cx="295" cy="40" fill="#FF5263" opacity="0.6" r="2"></circle>
+<circle cx="165" cy="138" fill="#FF5263" opacity="0.8" r="1.8"></circle>
+<circle cx="140" cy="155" fill="#FF5263" opacity="0.7" r="1.5"></circle>
+<circle cx="115" cy="175" fill="#FF5263" opacity="0.7" r="2"></circle>
+<circle cx="90" cy="188" fill="#FF5263" opacity="0.6" r="1.5"></circle>
+<!-- Below-perigee decay zone -->
+<circle cx="75" cy="198" fill="#ffb4ab" opacity="0.5" r="2"></circle>
+<!-- Characteristic Fragment Cloud Scatter Dots (Iridium - Cyan) -->
+<circle cx="180" cy="120" fill="#21D4FD" r="3"></circle>
+<circle cx="170" cy="130" fill="#21D4FD" opacity="0.9" r="1.5"></circle>
+<circle cx="190" cy="112" fill="#21D4FD" opacity="0.9" r="1.8"></circle>
+<circle cx="205" cy="100" fill="#21D4FD" opacity="0.8" r="1.5"></circle>
+<circle cx="220" cy="85" fill="#21D4FD" opacity="0.8" r="2"></circle>
+<circle cx="245" cy="68" fill="#21D4FD" opacity="0.7" r="1.5"></circle>
+<circle cx="270" cy="52" fill="#21D4FD" opacity="0.7" r="1.5"></circle>
+<circle cx="150" cy="148" fill="#21D4FD" opacity="0.8" r="2"></circle>
+<circle cx="130" cy="165" fill="#21D4FD" opacity="0.7" r="1.5"></circle>
+<!-- Original Intersection Label -->
+<text fill="#a8e9ff" font-family="monospace" font-size="9" x="186" y="120">ORIGIN (789 km, 100.5m)</text>
+</svg>
+<!-- X Axis Ticks (Orbital Period Minutes) -->
+<div class="flex items-center justify-between text-outline text-[10px] font-telemetry-sm px-6 pt-1">
+<span>92 min</span>
+<span>96 min</span>
+<span class="text-primary font-bold">100.5 min</span>
+<span>106 min</span>
+<span>114 min</span>
+</div>
+</div>
+<div class="mt-space-sm p-2 rounded bg-surface-container font-telemetry-sm text-telemetry-sm text-on-surface-variant flex items-center justify-between">
+<span class="text-outline">APOGEE REACH: <strong class="text-on-surface">1,680 km</strong></span>
+<span class="text-outline">SUB-PERIGEE DECAY: <strong class="text-error">&lt;200 km (14d)</strong></span>
+<span class="text-tertiary">NODAL SPREAD: 360° COMPLETED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- SEARCHABLE HISTORICAL ACCORDION & DATA MATRIX -->
+<section class="w-full px-space-lg pb-space-lg">
+<div class="bg-surface-container-low rounded shadow-md overflow-hidden">
+<!-- Table Header Bar -->
+<div class="p-space-md bg-surface-container-lowest flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">view_timeline</span>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">LANDMARK BREAK-UP &amp; FRAGMENTATION CORPUS</h3>
+<p class="font-telemetry-sm text-telemetry-sm text-outline">Deterministic audit of major kinetic disruptions in Earth orbit</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-outline text-[16px]">filter_list</span>
+<input class="w-full bg-surface-container rounded pl-8 pr-3 py-1 font-telemetry-sm text-telemetry-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-1 focus:ring-primary-container" placeholder="Filter by target, object, epoch..." type="text"/>
+</div>
+<button class="px-space-sm py-1 rounded bg-surface-container hover:bg-surface-container-high text-primary font-telemetry-sm text-telemetry-sm flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>COLUMNS</span>
+</button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead class="bg-surface-container-lowest font-label-sm text-label-sm uppercase text-outline">
+<tr>
+<th class="py-2.5 px-space-md">Event ID &amp; Epoch</th>
+<th class="py-2.5 px-space-sm">Primary Objects Involved</th>
+<th class="py-2.5 px-space-sm">Classification</th>
+<th class="py-2.5 px-space-sm">Regime / Alt</th>
+<th class="py-2.5 px-space-sm text-right">Initial Fragments</th>
+<th class="py-2.5 px-space-sm text-right">Active Remnants</th>
+<th class="py-2.5 px-space-sm text-center">Severity Index</th>
+<th class="py-2.5 px-space-md text-right">Forensic Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-telemetry-sm text-telemetry-sm">
+<!-- Row 1: Fengyun-1C -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-2007-0111</div>
+<div class="text-outline text-[10px]">2007-01-11 22:28 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">Fengyun-1C (FY-1C)</div>
+<div class="text-outline text-[10px]">SC-19 Kinetic Kill Vehicle (KKV)</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-error/15 text-error font-semibold text-[10px] uppercase">ASAT Interception</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">LEO / SSO</div>
+<div class="text-outline text-[10px]">865 km | 98.6°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-error">3,537</td>
+<td class="py-3 px-space-sm text-right text-on-surface font-semibold">2,814 (79.5%)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold text-[10px]">EXTREME (CLASS 5)</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all" title="Forensic Replay">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Cosmos 1408 -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-2021-1115</div>
+<div class="text-outline text-[10px]">2021-11-15 02:45 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">Cosmos 1408 (Tselina-D)</div>
+<div class="text-outline text-[10px]">14A042 Nudol Direct-Ascent ASAT</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-error/15 text-error font-semibold text-[10px] uppercase">ASAT Interception</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">LEO</div>
+<div class="text-outline text-[10px]">480 km | 82.5°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-error">1,780</td>
+<td class="py-3 px-space-sm text-right text-tertiary font-semibold">324 (18.2%)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-error/20 text-error font-bold text-[10px]">CRITICAL (ISS RISK)</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all" title="Forensic Replay">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Iridium 33 / Cosmos 2251 -->
+<tr class="bg-surface-container-high/40 hover:bg-surface-container/80 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-2009-0210</div>
+<div class="text-outline text-[10px]">2009-02-10 16:56 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-primary">Iridium 33 &amp; Cosmos 2251</div>
+<div class="text-outline text-[10px]">Commercial Active x Military Derelict</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary-container font-semibold text-[10px] uppercase">Hypervelocity Collision</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">LEO</div>
+<div class="text-outline text-[10px]">789 km | 86.4° / 74.0°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-primary">2,296</td>
+<td class="py-3 px-space-sm text-right text-secondary font-semibold">1,482 (64.5%)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-bold text-[10px]">HIGH PERSISTENCE</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<span class="text-[10px] font-bold text-primary uppercase mr-1">ACTIVE REPLAY</span>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: Cerise / Ariane-1 Debris -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-1996-0724</div>
+<div class="text-outline text-[10px]">1996-07-24 09:48 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">Cerise Military Microsat</div>
+<div class="text-outline text-[10px]">Ariane-1 V-16 Third Stage (#18208)</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-primary-container/20 text-primary font-semibold text-[10px] uppercase">Debris Strike (Boom Sever)</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">LEO / Polar</div>
+<div class="text-outline text-[10px]">685 km | 98.2°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-on-surface">1 (Boom)</td>
+<td class="py-3 px-space-sm text-right text-tertiary font-semibold">1 (Intact core ok)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container text-tertiary font-bold text-[10px]">HISTORICAL 1ST CONFIRMED</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all" title="Forensic Replay">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Mission Shakti (Microsat-R) -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-2019-0327</div>
+<div class="text-outline text-[10px]">2019-03-27 05:40 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">Microsat-R</div>
+<div class="text-outline text-[10px]">DRDO PDV Mk-II Interceptor</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-error/15 text-error font-semibold text-[10px] uppercase">ASAT Interception</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">VLEO / Low Perigee</div>
+<div class="text-outline text-[10px]">283 km | 96.6°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-on-surface">430</td>
+<td class="py-3 px-space-sm text-right text-tertiary font-semibold">0 (100% Decayed)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline font-bold text-[10px]">SELF-CLEANSING LOW-ALT</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all" title="Forensic Replay">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6: Long March 4B Stage Rupture -->
+<tr class="hover:bg-surface-container/60 transition-colors">
+<td class="py-3 px-space-md">
+<div class="font-bold text-primary font-telemetry-md">#EV-2020-0907</div>
+<div class="text-outline text-[10px]">2020-09-07 14:12 UTC</div>
+</td>
+<td class="py-3 px-space-sm">
+<div class="font-semibold text-on-surface">Long March 4B (CZ-4B Third Stage)</div>
+<div class="text-outline text-[10px]">Residual UDMH/N2O4 Overpressure</div>
+</td>
+<td class="py-3 px-space-sm">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary font-semibold text-[10px] uppercase">Internal Rupture</span>
+</td>
+<td class="py-3 px-space-sm">
+<div class="text-on-surface">LEO / SSO</div>
+<div class="text-outline text-[10px]">495 km | 97.4°</div>
+</td>
+<td class="py-3 px-space-sm text-right font-bold text-secondary">318</td>
+<td class="py-3 px-space-sm text-right text-on-surface font-semibold">189 (59.4%)</td>
+<td class="py-3 px-space-sm text-center">
+<span class="px-2 py-0.5 rounded bg-surface-container text-secondary font-bold text-[10px]">PASSIVATION FAILURE</span>
+</td>
+<td class="py-3 px-space-md text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1 rounded bg-surface-container hover:bg-primary hover:text-on-primary text-primary transition-all" title="Forensic Replay">
+<span class="material-symbols-outlined text-[16px]">play_circle</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-secondary hover:text-on-secondary text-secondary transition-all" title="Gabbard Diagram">
+<span class="material-symbols-outlined text-[16px]">bubble_chart</span>
+</button>
+<button class="p-1 rounded bg-surface-container hover:bg-surface-container-high text-outline hover:text-on-surface transition-all" title="Download TLE">
+<span class="material-symbols-outlined text-[16px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer of Table -->
+<div class="p-space-sm bg-surface-container-lowest flex items-center justify-between font-telemetry-sm text-telemetry-sm text-outline">
+<span>SHOWING 6 OF 18 RECOGNIZED ACCREDITED FRAGMENTATION EVENTS</span>
+<div class="flex items-center gap-1">
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high">&lt; PREV</button>
+<span class="px-2 py-1 font-bold text-primary">PAGE 1 / 3</span>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface hover:bg-surface-container-high">NEXT &gt;</button>
+</div>
+</div>
+</div>
+</section>
+<!-- SCIENTIFIC ANALYSIS & LESSONS LEARNED DECK -->
+<section class="w-full px-space-lg pb-space-lg grid grid-cols-1 lg:grid-cols-2 gap-space-md">
+<!-- Panel A: Temporal Dispersion Mechanics -->
+<div class="p-space-md rounded bg-surface-container-low shadow-md space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">hub</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">DEBRIS CLOUD TEMPORAL EVOLUTION &amp; DISPERSION PHASES</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Analytical modeling of fragment field propagation from initial kinetic separation to uniform spherical planetary shell diffusion:
+      </p>
+<div class="space-y-space-xs pt-1">
+<!-- Phase 1 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="font-telemetry-sm text-telemetry-sm text-primary font-bold px-1.5 py-0.5 rounded bg-surface-container-high">PHASE 1</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">Initial Planar Disk (T+0 to T+3 Hours)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Fragments disperse according to isotropic or anisotropic ejection velocity vectors ($\Delta v$). Debris is clustered along the collision encounter trajectory in an expanding ellipsoidal cigar.
+            </p>
+</div>
+</div>
+<!-- Phase 2 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="font-telemetry-sm text-telemetry-sm text-secondary font-bold px-1.5 py-0.5 rounded bg-surface-container-high">PHASE 2</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">Toroidal Ring Formation (T+1 to T+90 Days)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Differential orbital periods spread fragments along the orbital plane into a closed closed-loop torus. The orbit tracks cross at two fixed nodal pinch points (the original collision point and 180° opposite).
+            </p>
+</div>
+</div>
+<!-- Phase 3 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="font-telemetry-sm text-telemetry-sm text-tertiary font-bold px-1.5 py-0.5 rounded bg-surface-container-high">PHASE 3</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">Planetary Shell Diffusion via J2 Nodal Precession (T+1 to T+15+ Years)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Due to Earth's oblateness ($J_2$ gravitational perturbation), fragments with slightly differing semi-major axes and inclinations precess at differing rates ($\dot{\Omega}$), dissolving the ring into an enveloping spherical altitude shell.
+            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Panel B: Space Policy & Astrodynamics Evolution -->
+<div class="p-space-md rounded bg-surface-container-low shadow-md space-y-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">policy</span>
+<h4 class="font-headline-sm text-headline-sm text-on-surface font-semibold uppercase">REGULATORY &amp; ASTRODYNAMICS DOCTRINE IMPACT</h4>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Forensic data from landmark fragmentation events led to revolutionary rewrites of international orbital governance and operational protocols:
+      </p>
+<div class="space-y-space-xs pt-1">
+<!-- Rule 1 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5">verified_user</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">The 5-Year De-Orbit Rule (Revised from 25 Years)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Prompted by Iridium/Cosmos and megaconstellation collision risks, NASA and the FCC truncated the acceptable post-mission disposal lifespan in LEO from 25 years down to 5 years maximum.
+            </p>
+</div>
+</div>
+<!-- Rule 2 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-tertiary text-[18px] mt-0.5">dataset_linked</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">Standardization of Conjunction Data Messages (CCSDS 508.0)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Pre-2009 screening lacked standardized covariance matrices. The incident prompted global adoption of automated CDMs detailing Time of Closest Approach (TCA), covariance ellipsoids, and collision probabilities ($P_c$).
+            </p>
+</div>
+</div>
+<!-- Rule 3 -->
+<div class="p-space-sm rounded bg-surface-container flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[18px] mt-0.5">speed</span>
+<div>
+<div class="font-headline-sm text-headline-sm text-on-surface font-medium">Mandatory Depletion &amp; Autonomous Collision Avoidance Maneuvers (CAM)</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+              Uncontrolled upper-stage passivation (venting of unspent propellants and electrical battery discharge) became mandatory. Starlink, OneWeb, and commercial operators instituted automated, AI-driven CAM burns at $P_c &gt; 1\times 10^{-4}$.
+            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SCIENTIFIC INTEGRITY & PROVENANCE FOOTER -->
+<footer class="w-full px-space-lg py-space-md bg-surface-container-lowest flex flex-col md:flex-row items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline text-[20px]">database</span>
+<div class="font-telemetry-sm text-telemetry-sm text-outline">
+<span class="text-on-surface-variant font-semibold">DATA SOURCES: </span>
+        USSPACECOM Unified Space Vault (USV), ESA DISCOS Database v4.1, NASA Orbital Debris Program Office (ODPO). SGP4 and SDP4 orbital propagation with JGM-3 gravitational geopotential coefficients.
+      </div>
+</div>
+<div class="flex items-center gap-space-md shrink-0 font-telemetry-sm text-telemetry-sm">
+<span class="px-2 py-0.5 rounded bg-surface-container text-outline">UNCLASSIFIED // PUBLIC SCIENTIFIC ARCHIVE</span>
+<span class="text-outline">DEBRIS AI SYSTEM KERNEL v2.4.1</span>
+</div>
+</footer>
+</div>
+<script>
+  // Simple interactive scrubber behavior
+  const slider = document.getElementById('timelineScrubber');
+  const label = document.getElementById('activeScrubLabel');
+  const playBtn = document.getElementById('replayPlayBtn');
+
+  const scrubStages = [
+    "T - 24h: PRE-ENCOUNTER SCREENING (2009-02-09 16:56 UTC)",
+    "T - 02h: LAST AVAILABLE TLE STATE VECTOR",
+    "TCA: IMPACT EVENT (2009-02-10 16:56:00 UTC)",
+    "T + 1h: INITIAL B-PLANE FRAGMENT PLUME EJECTION",
+    "T + 30d: CLOSED TOROIDAL DEBRIS RING FORMED",
+    "T + 16yr: UNIFORM PLANETARY SHELL DIFFUSION (PRESENT DAY)"
+  ];
+
+  function setScrubber(val) {
+    if (slider) {
+      slider.value = val;
+      updateScrubText(val);
+    }
+  }
+
+  function updateScrubText(val) {
+    if (label && scrubStages[val]) {
+      label.innerText = scrubStages[val];
+    }
+  }
+
+  if (slider) {
+    slider.addEventListener('input', (e) => {
+      updateScrubText(e.target.value);
+    });
+  }
+
+  let isPlaying = false;
+  let playInterval = null;
+
+  if (playBtn) {
+    playBtn.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      if (isPlaying) {
+        playBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">pause</span>';
+        playInterval = setInterval(() => {
+          let curr = parseInt(slider.value, 10);
+          curr = (curr + 1) % 6;
+          setScrubber(curr);
+        }, 2200);
+      } else {
+        playBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">play_arrow</span>';
+        clearInterval(playInterval);
+      }
+    });
+  }
+</script></main></div><script src="../runtime-config.js?v=1" defer></script><script src="../data/dev-fixtures.js?v=1" defer></script><script src="../data-layer.js?v=2" defer></script><script src="../data-bindings.js?v=13" defer></script><script src="../app.js?v=20" defer></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
