@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<script src="../route-entry.js"></script><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#48dead", "on-secondary-fixed": "#00174b", "on-primary-container": "#00586b", "outline": "#859398", "tertiary-container": "#43daaa", "on-error-container": "#ffdad6", "on-tertiary-container": "#005c43", "on-tertiary-fixed": "#002116", "on-secondary": "#002a77", "secondary-fixed-dim": "#b4c5ff", "error": "#ffb4ab", "on-tertiary": "#003828", "surface": "#061423", "secondary": "#b4c5ff", "surface-tint": "#37d7ff", "tertiary-fixed": "#6afbc9", "surface-container-high": "#1d2b3b", "primary-fixed": "#b3ebff", "error-container": "#93000a", "on-surface-variant": "#bbc9ce", "surface-container": "#132030", "primary": "#a8e9ff", "surface-dim": "#061423", "on-secondary-container": "#c8d3ff", "on-primary-fixed-variant": "#004e5f", "primary-fixed-dim": "#37d7ff", "primary-container": "#21d4fd", "on-tertiary-fixed-variant": "#00513b", "background": "#061423", "on-error": "#690005", "surface-container-highest": "#283646", "outline-variant": "#3c494e", "on-background": "#d5e4f9", "surface-variant": "#283646", "surface-bright": "#2d3a4b", "inverse-primary": "#00677d", "surface-container-lowest": "#020f1e", "secondary-container": "#0051d5", "inverse-surface": "#d5e4f9", "on-primary-fixed": "#001f27", "inverse-on-surface": "#243142", "surface-container-low": "#0e1c2c", "on-primary": "#003642", "on-surface": "#d5e4f9", "secondary-fixed": "#dbe1ff", "tertiary": "#66f7c5", "on-secondary-fixed-variant": "#003ea7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2rem", "gutter": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "telemetry-md": [ "monospace" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "telemetry-sm": [ "monospace" ], "label-md": [ "Inter" ], "headline-xl-mobile": [ "Space Grotesk" ], "headline-xl": [ "Space Grotesk" ], "label-sm": [ "Inter" ], "telemetry-lg": [ "monospace" ], "headline-sm": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ], "body-lg": [ "Inter" ] }, "fontSize": { "telemetry-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "headline-lg": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "telemetry-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "telemetry-lg": [ "16px", { "lineHeight": "22px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "headline-sm": [ "16px", { "lineHeight": "22px", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "26px", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside data-global-navigation aria-label="Primary navigation"></aside><div class="pl-64"><header data-global-top-navigation data-page-title="Orbital Intelligence Overview"></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full relative select-none">
+<!-- Interactive Viewport Canvas Area -->
+<div class="relative w-full h-[calc(100vh-4rem)] bg-surface-container-lowest overflow-hidden flex flex-col justify-between">
+<!-- Deep Space Orbital Environment Visualizer (SVG/CSS Layered Spacecraft Projection) -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden">
+<!-- Deep Stellar Grid / Celestial Backdrop -->
+<div class="absolute inset-0 opacity-40 bg-[radial-gradient(#21d4fd_0.75px,transparent_0.75px)] [background-size:32px_32px]"></div>
+<!-- Luminous Earth Globe & Atmospheric Limb Container -->
+<div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-[52%] w-[820px] h-[820px] flex items-center justify-center pointer-events-auto cursor-grab active:cursor-grabbing">
+<!-- Outer Equatorial GEO Ring Ring Projection (42,164 km) -->
+<div class="absolute w-[980px] h-[980px] rounded-full border border-dashed border-outline-variant/30 rotate-12 scale-y-[0.38] opacity-60">
+<span class="absolute top-2 left-1/2 -translate-x-1/2 font-telemetry-sm text-telemetry-sm text-outline-variant bg-surface-container-lowest px-1.5 py-0.5 rounded">GEO BELT R=42,164 km</span>
+</div>
+<!-- MEO Constellation Orbit Ring (GPS Plane B) -->
+<div class="absolute w-[680px] h-[680px] rounded-full border border-secondary/25 -rotate-45 scale-y-[0.45] opacity-70">
+<span class="absolute bottom-6 right-20 font-telemetry-sm text-telemetry-sm text-secondary/60">NAVSTAR MEO-12</span>
+</div>
+<!-- Active LEO Shell Ring (Starlink / ISS Inclination 53°) -->
+<div class="absolute w-[530px] h-[530px] rounded-full border border-primary/40 rotate-[35deg] scale-y-[0.55] shadow-[0_0_12px_rgba(33,212,253,0.15)]"></div>
+<!-- Pulsing Conjunction Hazard Orbit Path (COSMOS 2251 Debris Intersect) -->
+<div class="absolute w-[536px] h-[536px] rounded-full border border-dashed border-error/70 rotate-[38deg] scale-y-[0.53] animate-pulse"></div>
+<!-- Tangential Conjunction Vector Marker -->
+<div class="absolute top-[310px] right-[240px] z-20 flex items-center gap-2 group cursor-pointer pointer-events-auto" data-api-static-marker>
+<div class="relative flex items-center justify-center">
+<span class="w-3.5 h-3.5 rounded-full bg-error/20 border border-error animate-ping absolute"></span>
+<span class="w-2 h-2 rounded-full bg-error"></span>
+</div>
+<div class="bg-surface-container-high/90 backdrop-blur-md border border-error/80 px-2 py-1 rounded shadow-lg text-left">
+<div class="flex items-center gap-1.5 font-telemetry-sm text-telemetry-sm text-error font-semibold">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+<span>CONJUNCTION CA-2025-0891</span>
+</div>
+<div class="font-telemetry-sm text-telemetry-sm text-on-surface-variant">Miss: <span class="text-error font-semibold">184 m</span> | T-05:12:04</div>
+</div>
+</div>
+<!-- ISS Live Vector Marker -->
+<div class="absolute top-[210px] left-[290px] z-20 flex items-center gap-2 cursor-pointer pointer-events-auto" data-api-static-marker>
+<span class="w-2.5 h-2.5 rounded-sm bg-primary border border-surface shadow-[0_0_8px_#21d4fd]"></span>
+<span class="font-telemetry-sm text-telemetry-sm text-primary bg-surface-container/80 px-1 py-0.5 rounded backdrop-blur">ISS (ZARYA) #25544</span>
+</div>
+<!-- Atmospheric Glow & Terminator Rim -->
+<div class="relative w-[440px] h-[440px] rounded-full overflow-hidden shadow-[inset_0_0_60px_rgba(33,212,253,0.35),0_0_80px_rgba(33,212,253,0.2)] bg-surface-container-lowest border border-primary/30">
+<!-- Realistic Planet Earth Topographic Layer with Day/Night Limb -->
+<div class="absolute inset-0 bg-gradient-to-tr from-surface-container-lowest via-surface-container-low to-surface-container-high">
+<!-- Graticule Lat/Long Grid -->
+<svg class="absolute inset-0 w-full h-full opacity-25" viewbox="0 0 100 100">
+<circle cx="50" cy="50" fill="none" r="49" stroke="#21d4fd" stroke-width="0.3"></circle>
+<ellipse cx="50" cy="50" fill="none" rx="49" ry="24" stroke="#21d4fd" stroke-dasharray="1 1" stroke-width="0.25"></ellipse>
+<ellipse cx="50" cy="50" fill="none" rx="49" ry="12" stroke="#21d4fd" stroke-dasharray="1 1" stroke-width="0.25"></ellipse>
+<line stroke="#21d4fd" stroke-width="0.3" x1="50" x2="50" y1="1" y2="99"></line>
+<line stroke="#21d4fd" stroke-width="0.35" x1="1" x2="99" y1="50" y2="50"></line>
+<line stroke="#21d4fd" stroke-dasharray="2 2" stroke-width="0.15" x1="15" x2="85" y1="15" y2="85"></line>
+</svg>
+<!-- Continental Mass Outlines (Vector Art SVG) -->
+<svg class="absolute inset-0 w-full h-full opacity-45 mix-blend-screen" viewbox="0 0 400 400">
+<path d="M120 110 Q145 95 180 120 T210 160 T180 200 T150 170 Z" fill="#21d4fd" fill-opacity="0.22" stroke="#21d4fd" stroke-width="0.6"></path>
+<path d="M165 210 Q190 220 200 270 T170 340 T150 290 T140 240 Z" fill="#21d4fd" fill-opacity="0.25" stroke="#21d4fd" stroke-width="0.6"></path>
+<path d="M220 90 Q270 70 310 95 T340 160 T290 180 T240 140 Z" fill="#21d4fd" fill-opacity="0.2" stroke="#21d4fd" stroke-width="0.6"></path>
+<path d="M250 180 Q290 190 310 250 T280 320 T250 250 Z" fill="#21d4fd" fill-opacity="0.2" stroke="#21d4fd" stroke-width="0.6"></path>
+<path d="M310 270 Q350 280 355 315 T320 335 Z" fill="#21d4fd" fill-opacity="0.25" stroke="#21d4fd" stroke-width="0.6"></path>
+</svg>
+<!-- Night-Side Shadow / Terminator Mask -->
+<div class="absolute inset-0 bg-gradient-to-r from-surface-container-lowest via-surface-container-lowest/80 to-transparent w-full h-full pointer-events-none"></div>
+<!-- Terminator Rim Highlight -->
+<div class="absolute -inset-1 bg-gradient-to-tr from-transparent via-primary/20 to-transparent rounded-full pointer-events-none"></div>
+</div>
+<!-- LEO Debris Scatter Particles (Synthetic Density Cloud) -->
+<div class="absolute inset-0 pointer-events-none" data-api-static-marker>
+<span class="absolute w-1 h-1 rounded-full bg-primary/70 top-1/4 left-1/3 shadow-[0_0_4px_#21d4fd]"></span>
+<span class="absolute w-1 h-1 rounded-full bg-primary/80 top-1/2 left-2/3 shadow-[0_0_4px_#21d4fd]"></span>
+<span class="absolute w-1 h-1 rounded-full bg-error top-2/3 left-1/4 shadow-[0_0_4px_#ffb4ab]"></span>
+<span class="absolute w-0.5 h-0.5 rounded-full bg-secondary top-1/3 right-1/4"></span>
+<span class="absolute w-0.5 h-0.5 rounded-full bg-on-surface-variant top-3/4 right-1/3"></span>
+<span class="absolute w-1 h-1 rounded-full bg-tertiary top-16 left-1/2 shadow-[0_0_4px_#66f7c5]"></span>
+</div>
+</div>
+<!-- Target Tracking Covariance Box Around STARLINK-4112 -->
+<div class="absolute top-[38%] left-[62%] -translate-x-1/2 -translate-y-1/2 pointer-events-auto" data-api-static-marker>
+<div class="relative w-12 h-12 flex items-center justify-center">
+<!-- Reticle Corner Accents -->
+<span class="absolute top-0 left-0 w-2.5 h-2.5 border-t-2 border-l-2 border-primary"></span>
+<span class="absolute top-0 right-0 w-2.5 h-2.5 border-t-2 border-r-2 border-primary"></span>
+<span class="absolute bottom-0 left-0 w-2.5 h-2.5 border-b-2 border-l-2 border-primary"></span>
+<span class="absolute bottom-0 right-0 w-2.5 h-2.5 border-b-2 border-r-2 border-primary"></span>
+<!-- Satellite Center Marker -->
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap font-telemetry-sm text-telemetry-sm bg-surface-container-high/90 text-primary px-2 py-0.5 rounded border border-primary/50">
+            TARGET: STARLINK-4112 [LOCK]
+          </div>
+</div>
+</div>
+</div>
+<!-- HUD VIEWPORT OVERLAY CONTROLS (Floating top, sides, bottom) -->
+<!-- 1. TOP FLOATING TELEMETRY & TIME CONTROL BAR -->
+<header class="relative z-30 mx-space-md mt-space-sm bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/60 rounded-xl p-space-xs shadow-xl flex flex-wrap items-center justify-between gap-y-2">
+<!-- Epoch & High Precision Ephemeris Meta -->
+<div class="flex items-center gap-space-md pl-space-sm border-r border-outline-variant/40 pr-space-md">
+<div class="flex flex-col">
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase tracking-wider">SIMULATION EPOCH</span>
+</div>
+<span class="font-telemetry-lg text-telemetry-lg text-primary font-bold">2025-05-18 14:32:08 <span class="text-xs text-on-surface-variant font-normal">UTC</span></span>
+</div>
+<div class="hidden xl:flex flex-col">
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase">PROPAGATION ENGINE</span>
+<span class="font-telemetry-sm text-telemetry-sm text-tertiary-container flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">tune</span>
+            HPOP SGP4 v4.8 (J2-J4 ZONALS)
+          </span>
+</div>
+<div class="hidden lg:flex flex-col">
+<span class="font-telemetry-sm text-telemetry-sm text-outline uppercase">VIEWPORT OBJECTS</span>
+<span class="font-telemetry-sm text-telemetry-sm text-on-surface font-semibold" data-api-viewport-counts>-- / --</span>
+</div>
+</div>
+<!-- Time Acceleration Transport Controls -->
+<div class="flex items-center gap-1 bg-surface-container-lowest px-space-xs py-1 rounded-lg border border-outline-variant/50">
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Rewind 60x">-60x</button>
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Rewind 10x">-10x</button>
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Rewind 1x">-1x</button>
+<button class="px-3 py-1 bg-primary text-on-primary font-headline-sm text-headline-sm rounded flex items-center gap-1 hover:bg-primary-fixed shadow-[0_0_10px_rgba(33,212,253,0.3)] transition-all">
+<span class="material-symbols-outlined text-[16px]">play_arrow</span>
+<span class="text-xs font-bold">PLAY</span>
+</button>
+<button class="px-2 py-1 rounded text-primary hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all font-semibold" title="Forward 1x">+1x</button>
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Forward 5x">+5x</button>
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Forward 60x">+60x</button>
+<button class="px-2 py-1 rounded text-outline-variant hover:text-on-surface hover:bg-surface-container font-telemetry-sm text-telemetry-sm transition-all" title="Forward 300x">+300x</button>
+<div class="h-4 w-px bg-outline-variant/60 mx-1"></div>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface-variant hover:text-primary font-telemetry-sm text-telemetry-sm flex items-center gap-0.5" title="Step -10 minutes">
+<span class="material-symbols-outlined text-[14px]">replay_10</span>
+</button>
+<button class="px-2 py-1 rounded bg-surface-container text-on-surface-variant hover:text-primary font-telemetry-sm text-telemetry-sm flex items-center gap-0.5" title="Step +10 minutes">
+<span class="material-symbols-outlined text-[14px]">forward_10</span>
+</button>
+<button class="px-2.5 py-1 rounded bg-tertiary/10 border border-tertiary/30 text-tertiary hover:bg-tertiary/20 font-telemetry-sm text-telemetry-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">bolt</span>
+<span>LIVE NOW</span>
+</button>
+</div>
+<!-- Coordinate Frame Selector -->
+<div class="flex items-center gap-1.5 pr-space-xs">
+<span class="font-telemetry-sm text-telemetry-sm text-outline hidden md:inline">FRAME:</span>
+<div class="inline-flex p-0.5 bg-surface-container-lowest rounded-lg border border-outline-variant/50">
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm bg-surface-container-high text-primary font-bold rounded shadow-sm">ECI (J2000)</button>
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm text-outline-variant hover:text-on-surface rounded">ECEF (WGS84)</button>
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm text-outline-variant hover:text-on-surface rounded">RIC / HILL</button>
+</div>
+</div>
+</header>
+<!-- 2. MAIN CENTER HUD LAYER (Left filter drawer + Right Inspector Panel) -->
+<div class="relative z-20 flex-1 flex justify-between items-start px-space-md py-space-sm pointer-events-none overflow-hidden">
+<!-- LEFT FLOATING CONTROLS & FILTER HUD (Collapsible) -->
+<aside class="w-80 max-h-[calc(100vh-14.5rem)] flex flex-col bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/60 rounded-xl shadow-2xl pointer-events-auto overflow-hidden">
+<!-- Filter Header & Quick Search -->
+<div class="p-space-sm border-b border-outline-variant/40 space-y-space-xs bg-surface-container-lowest/60">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-primary flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+              ORBITAL REGIMES &amp; FILTERS
+            </span>
+<button class="text-outline hover:text-on-surface text-xs p-1" title="Minimize Panel">
+<span class="material-symbols-outlined text-[16px]">expand_less</span>
+</button>
+</div>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-2.5 text-outline text-[16px]">search</span>
+<input class="w-full bg-surface-container border border-outline-variant/60 rounded pl-8 pr-2.5 py-1 font-telemetry-sm text-telemetry-sm text-on-surface placeholder:text-outline/70 focus:border-primary-container focus:outline-none" placeholder="Search NORAD / Name (e.g. 25544, ISS)..." type="text"/>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-space-sm space-y-space-md">
+<!-- Presets -->
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Quick Presets</span>
+<div class="flex flex-wrap gap-1">
+<button class="px-2 py-0.5 bg-primary/10 border border-primary/40 text-primary text-xs font-telemetry-sm text-telemetry-sm rounded hover:bg-primary/20">All LEO</button>
+<button class="px-2 py-0.5 bg-surface-container border border-outline-variant/50 text-on-surface-variant text-xs font-telemetry-sm text-telemetry-sm rounded hover:border-primary">Starlink</button>
+<button class="px-2 py-0.5 bg-surface-container border border-outline-variant/50 text-on-surface-variant text-xs font-telemetry-sm text-telemetry-sm rounded hover:border-primary">Debris Cloud</button>
+<button class="px-2 py-0.5 bg-error/10 border border-error/40 text-error text-xs font-telemetry-sm text-telemetry-sm rounded hover:bg-error/20 font-semibold">3 Conjunctions</button>
+<button class="px-2 py-0.5 bg-surface-container border border-outline-variant/50 text-on-surface-variant text-xs font-telemetry-sm text-telemetry-sm rounded hover:border-primary">GEO Belt</button>
+</div>
+</div>
+<!-- Regime Toggles with High Count Chips -->
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Orbital Regimes</span>
+<div class="space-y-1 font-telemetry-sm text-telemetry-sm">
+<label class="flex items-center justify-between p-1.5 rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<input checked="" class="accent-primary rounded" type="checkbox"/>
+<span class="text-on-surface">LEO (&lt; 2,000 km)</span>
+</div>
+<span class="text-xs bg-surface-container-lowest px-1.5 py-0.5 rounded text-primary font-bold">22,340</span>
+</label>
+<label class="flex items-center justify-between p-1.5 rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<input checked="" class="accent-primary rounded" type="checkbox"/>
+<span class="text-on-surface">MEO (2,000 - 35,786 km)</span>
+</div>
+<span class="text-xs bg-surface-container-lowest px-1.5 py-0.5 rounded text-outline">1,410</span>
+</label>
+<label class="flex items-center justify-between p-1.5 rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<input checked="" class="accent-primary rounded" type="checkbox"/>
+<span class="text-on-surface">GEO (35,786 km Clarke)</span>
+</div>
+<span class="text-xs bg-surface-container-lowest px-1.5 py-0.5 rounded text-outline">2,912</span>
+</label>
+<label class="flex items-center justify-between p-1.5 rounded bg-surface-container hover:bg-surface-container-high cursor-pointer transition-colors">
+<div class="flex items-center gap-2">
+<input class="accent-primary rounded" type="checkbox"/>
+<span class="text-on-surface-variant">HEO / Molniya</span>
+</div>
+<span class="text-xs bg-surface-container-lowest px-1.5 py-0.5 rounded text-outline">820</span>
+</label>
+</div>
+</div>
+<!-- Object Category Filters with Color Legends & Sliders -->
+<div>
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Classification &amp; Opacity</span>
+<div class="space-y-2 text-xs font-telemetry-sm text-telemetry-sm">
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface">
+<span class="w-2.5 h-2.5 rounded-full bg-primary shadow-[0_0_6px_#21d4fd]"></span>
+                    Active Satellites
+                  </span>
+<span class="text-outline">100%</span>
+</div>
+<input class="w-full accent-primary h-1 bg-surface-container-highest rounded cursor-pointer" max="100" min="0" type="range" value="100"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-outline"></span>
+                    Defunct Payloads
+                  </span>
+<span class="text-outline">65%</span>
+</div>
+<input class="w-full accent-outline h-1 bg-surface-container-highest rounded cursor-pointer" max="100" min="0" type="range" value="65"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-on-surface-variant">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+                    Rocket Upper Stages
+                  </span>
+<span class="text-outline">80%</span>
+</div>
+<input class="w-full accent-secondary h-1 bg-surface-container-highest rounded cursor-pointer" max="100" min="0" type="range" value="80"/>
+</div>
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<span class="flex items-center gap-1.5 text-error font-medium">
+<span class="w-2.5 h-2.5 rounded-full bg-error shadow-[0_0_6px_#ffb4ab]"></span>
+                    Fragmentation Debris
+                  </span>
+<span class="text-error font-bold">100%</span>
+</div>
+<input class="w-full accent-error h-1 bg-surface-container-highest rounded cursor-pointer" max="100" min="0" type="range" value="100"/>
+</div>
+</div>
+</div>
+<!-- Visual Telemetry Layers -->
+<div class="border-t border-outline-variant/40 pt-space-xs">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block mb-1.5">Overlays &amp; Sensor Cones</span>
+<div class="space-y-1 font-telemetry-sm text-telemetry-sm text-on-surface-variant">
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<span>Trajectory Tracks</span>
+<span class="text-primary font-bold">SELECTED ONLY</span>
+</label>
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<span>Solar Terminator Limb</span>
+<span class="text-tertiary">ENABLED</span>
+</label>
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<span>Covariance Ellipsoids</span>
+<span class="text-error font-bold">3 ACTIVE</span>
+</label>
+<label class="flex items-center justify-between py-1 cursor-pointer">
+<span>Ground Radar Cones</span>
+<span class="text-outline">DISABLED</span>
+</label>
+</div>
+</div>
+</div>
+</aside>
+<!-- CENTER-BOTTOM FLOATING CAMERA GIZMO HUD -->
+<div class="self-end mb-2 flex items-end gap-3 pointer-events-auto">
+<!-- Orientation Cube / Navigation Compass HUD -->
+<div class="p-2.5 bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/60 rounded-xl shadow-xl flex flex-col items-center gap-1.5">
+<div class="relative w-14 h-14 border border-outline-variant/40 rounded-full flex items-center justify-center bg-surface-container-lowest">
+<span class="absolute top-1 text-[9px] font-bold text-primary">N</span>
+<span class="absolute bottom-1 text-[9px] text-outline">S</span>
+<span class="absolute left-1.5 text-[9px] text-outline">W</span>
+<span class="absolute right-1.5 text-[9px] text-outline">E</span>
+<!-- Directional Gimbal Pointer -->
+<div class="w-8 h-8 rounded-full border border-dashed border-primary/50 flex items-center justify-center rotate-45">
+<div class="w-1.5 h-1.5 rounded-full bg-primary shadow-[0_0_8px_#21d4fd]"></div>
+</div>
+</div>
+<div class="text-center font-telemetry-sm text-telemetry-sm text-outline">
+            FOV: <span class="text-on-surface font-semibold">52°</span> | AZ: <span class="text-on-surface font-semibold">112°</span>
+</div>
+</div>
+<!-- Camera Preset Floating Toolbar -->
+<div class="flex items-center gap-1 bg-surface-container-low/90 backdrop-blur-md border border-outline-variant/60 p-1.5 rounded-xl shadow-xl">
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm bg-surface-container hover:bg-surface-container-high text-on-surface rounded flex items-center gap-1" title="Reset default view">
+<span class="material-symbols-outlined text-[14px]">my_location</span>
+            RESET
+          </button>
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm bg-primary/20 border border-primary/50 text-primary font-semibold rounded flex items-center gap-1" title="Target locked">
+<span class="material-symbols-outlined text-[14px]">lock</span>
+            LOCK TARGET
+          </button>
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded flex items-center gap-1" title="Nadir view">
+<span class="material-symbols-outlined text-[14px]">north</span>
+            POLAR
+          </button>
+<button class="px-2.5 py-1 text-xs font-telemetry-sm text-telemetry-sm bg-surface-container hover:bg-surface-container-high text-on-surface-variant rounded flex items-center gap-1" title="Relative encounter frame">
+<span class="material-symbols-outlined text-[14px]">join_inner</span>
+            ENCOUNTER
+          </button>
+<div class="h-4 w-px bg-outline-variant/60 mx-1"></div>
+<button class="p-1 rounded text-outline hover:text-on-surface" title="Perspective 3D">
+<span class="material-symbols-outlined text-[18px]">view_in_ar</span>
+</button>
+<button class="p-1 rounded text-outline hover:text-on-surface" title="Mercator Groundtrack">
+<span class="material-symbols-outlined text-[18px]">map</span>
+</button>
+</div>
+</div>
+<!-- RIGHT FLOATING OBJECT INSPECTOR & CONJUNCTION RADAR -->
+<aside class="w-96 max-h-[calc(100vh-14.5rem)] flex flex-col bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/60 rounded-xl shadow-2xl pointer-events-auto overflow-hidden">
+<!-- Inspector Header -->
+<div class="p-space-sm border-b border-outline-variant/40 bg-surface-container-lowest/60">
+<div class="flex items-start justify-between">
+<div>
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-primary font-bold" data-object-name>No object selected</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] font-bold font-telemetry-sm text-telemetry-sm bg-tertiary/10 text-tertiary border border-tertiary/30">PAYLOAD</span>
+</div>
+<div class="font-telemetry-sm text-telemetry-sm text-outline mt-0.5" data-object-meta>
+                NORAD #-- · Object data unavailable
+              </div>
+</div>
+<button class="p-1 text-outline hover:text-on-surface" title="Close Panel">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto p-space-sm space-y-space-md">
+<!-- Critical Conjunction Warning Card -->
+<div class="p-space-sm bg-error/10 border border-error/70 rounded-lg space-y-2 shadow-[0_0_16px_rgba(255,82,99,0.15)]" data-api-static-conjunction>
+<div class="flex items-center justify-between text-error font-headline-sm text-headline-sm font-semibold">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] animate-pulse">crisis_alert</span>
+                ACTIVE CONJUNCTION <span data-event-id>--</span>
+              </span>
+<span class="font-telemetry-sm text-telemetry-sm bg-error text-on-error px-1.5 py-0.2 rounded font-bold" data-event-tier>--</span>
+</div>
+<div class="font-telemetry-sm text-telemetry-sm text-on-surface space-y-1">
+<div class="flex justify-between">
+<span class="text-outline">Secondary Chaser:</span>
+<span class="text-on-surface font-semibold" data-event-secondary>--</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">TCA (Time of Closest Approach):</span>
+<span class="text-primary font-semibold" data-event-tca>--</span>
+</div>
+<div class="flex justify-between border-t border-error/30 pt-1">
+<span class="text-error font-medium">Predicted Miss Distance:</span>
+<span class="text-error font-bold text-sm" data-event-miss>--</span>
+</div>
+<div class="grid grid-cols-3 gap-1 pt-1 text-center font-telemetry-sm text-telemetry-sm">
+<div class="bg-surface-container-lowest/80 p-1 rounded">
+<div class="text-outline">RADIAL</div>
+<div class="font-semibold text-on-surface" data-event-relative="radialM">--</div>
+</div>
+<div class="bg-surface-container-lowest/80 p-1 rounded">
+<div class="text-outline">IN-TRACK</div>
+<div class="font-semibold text-error" data-event-relative="inTrackM">--</div>
+</div>
+<div class="bg-surface-container-lowest/80 p-1 rounded">
+<div class="text-outline">CROSS-TRACK</div>
+<div class="font-semibold text-on-surface" data-event-relative="crossTrackM">--</div>
+</div>
+</div>
+</div>
+<!-- Action Buttons for Avoidance Burn -->
+<div class="pt-1 flex gap-2">
+<button class="flex-1 py-1.5 bg-primary text-on-primary font-telemetry-sm text-telemetry-sm font-semibold rounded text-center hover:bg-primary-fixed shadow transition-all">
+                SIMULATE ΔV BURN
+              </button>
+<button class="px-2.5 py-1.5 bg-surface-container-high hover:bg-surface-container border border-outline-variant text-on-surface font-telemetry-sm text-telemetry-sm rounded">
+                CDM LOGS
+              </button>
+</div>
+</div>
+<!-- State Vector (ECI J2000) -->
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Cartesian State Vector (ECI J2000)</span>
+<div class="bg-surface-container p-2.5 rounded-lg border border-outline-variant/50 font-telemetry-sm text-telemetry-sm space-y-1.5">
+<div class="flex justify-between border-b border-outline-variant/30 pb-1">
+<span class="text-outline">Radius Vector (R):</span>
+<span class="text-primary font-bold" data-orbit-field="radiusKm">--</span>
+</div>
+<div class="grid grid-cols-3 gap-1 text-center">
+<div>
+<span class="text-outline block text-[10px]">POS X (km)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="positionXKm">--</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">POS Y (km)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="positionYKm">--</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">POS Z (km)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="positionZKm">--</span>
+</div>
+</div>
+<div class="flex justify-between border-t border-b border-outline-variant/30 py-1">
+<span class="text-outline">Scalar Velocity (V):</span>
+<span class="text-secondary font-bold" data-orbit-field="speedKmS">--</span>
+</div>
+<div class="grid grid-cols-3 gap-1 text-center">
+<div>
+<span class="text-outline block text-[10px]">VEL Vx (km/s)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="velocityXKmS">--</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">VEL Vy (km/s)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="velocityYKmS">--</span>
+</div>
+<div>
+<span class="text-outline block text-[10px]">VEL Vz (km/s)</span>
+<span class="text-on-surface font-semibold" data-orbit-field="velocityZKmS">--</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Classical Keplerian Elements -->
+<div class="space-y-1.5">
+<span class="font-label-sm text-label-sm text-outline uppercase tracking-wider block">Keplerian Orbital Elements</span>
+<div class="bg-surface-container p-2.5 rounded-lg border border-outline-variant/50 font-telemetry-sm text-telemetry-sm space-y-1">
+<div class="flex justify-between">
+<span class="text-outline">Semi-Major Axis (a):</span>
+<span class="text-on-surface font-semibold"><span data-orbit-field="semiMajorAxisKm">--</span> km (Alt: <span data-orbit-field="altitudeKm">--</span> km)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Eccentricity (e):</span>
+<span class="text-on-surface font-semibold" data-orbit-field="eccentricity">--</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Inclination (i):</span>
+<span class="text-on-surface font-semibold" data-orbit-field="inclinationDeg">--</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">RAAN (Ω):</span>
+<span class="text-on-surface font-semibold" data-orbit-field="raanDeg">--</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Arg of Perigee (ω):</span>
+<span class="text-on-surface font-semibold" data-orbit-field="argumentOfPerigeeDeg">--</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">Mean Anomaly (M):</span>
+<span class="text-on-surface font-semibold" data-orbit-field="meanAnomalyDeg">--</span>
+</div>
+<div class="flex justify-between border-t border-outline-variant/30 pt-1">
+<span class="text-outline">Orbital Period:</span>
+<span class="text-tertiary font-bold"><span data-orbit-field="periodMinutes">--</span> min (-- rev/day)</span>
+</div>
+<div class="flex justify-between">
+<span class="text-outline">B* Drag Term:</span>
+<span class="text-on-surface-variant font-mono" data-orbit-field="bstar">--</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Telemetry Action Footer -->
+<div class="p-space-sm border-t border-outline-variant/40 bg-surface-container-lowest/80 flex items-center justify-between">
+<button class="px-3 py-1 bg-surface-container hover:bg-surface-container-high border border-outline-variant text-on-surface font-telemetry-sm text-telemetry-sm rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">download</span>
+            TLE EXPORT
+          </button>
+<button class="px-3 py-1 bg-primary/20 border border-primary/50 text-primary hover:bg-primary/30 font-telemetry-sm text-telemetry-sm rounded flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">timeline</span>
+            PROPAGATE +7D
+          </button>
+</div>
+</aside>
+</div>
+<!-- 3. BOTTOM PERSISTENT ORBIT PROPAGATION & HISTORICAL REPLAY TIMELINE -->
+<div class="relative z-30 mx-space-md mb-space-sm bg-surface-container-low/95 backdrop-blur-xl border border-outline-variant/60 rounded-xl p-space-sm shadow-2xl space-y-2">
+<!-- Scrubber Metadata Bar -->
+<div class="flex flex-wrap items-center justify-between text-xs font-telemetry-sm text-telemetry-sm border-b border-outline-variant/40 pb-1.5">
+<div class="flex items-center gap-space-md">
+<span class="flex items-center gap-1.5 text-primary font-bold">
+<span class="material-symbols-outlined text-[16px]">history_toggle_off</span>
+            4D ORBITAL SCRUBBER • SGP4 LOOKAHEAD
+          </span>
+<span class="text-outline hidden sm:inline">PROPAGATION HORIZON: <span class="text-on-surface font-semibold">-72h to +72h</span></span>
+</div>
+<!-- Event Jump Controls -->
+<div class="flex items-center gap-2">
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-[11px] flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">skip_previous</span>
+            PREV EVENT
+          </button>
+<button class="px-2 py-0.5 rounded bg-error/15 border border-error/40 text-error text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">warning</span>
+            JUMP TO TCA (T-05h)
+          </button>
+<button class="px-2 py-0.5 rounded bg-tertiary/15 border border-tertiary/40 text-tertiary text-[11px] font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">fast_forward</span>
+            NOW (0h)
+          </button>
+<button class="px-2 py-0.5 rounded bg-surface-container hover:bg-surface-container-high text-on-surface-variant text-[11px] flex items-center gap-1">
+            NEXT EVENT
+            <span class="material-symbols-outlined text-[12px]">skip_next</span>
+</button>
+</div>
+</div>
+<!-- Scrubber Track & Markers -->
+<div class="relative pt-3 pb-1 px-1">
+<!-- Interactive Range Slider Track Bar -->
+<div class="relative w-full h-3 bg-surface-container-lowest rounded-full overflow-visible border border-outline-variant/50">
+<!-- Historical Propagated Track Range (-72h to NOW) -->
+<div class="absolute left-0 top-0 bottom-0 w-1/2 bg-gradient-to-r from-secondary/15 to-primary/30 rounded-l-full"></div>
+<!-- Forecast Lookahead Range (NOW to +72h) -->
+<div class="absolute left-1/2 top-0 bottom-0 w-1/2 bg-gradient-to-r from-primary/30 to-surface-variant/20 rounded-r-full"></div>
+<!-- Event Flag Marker 1: Ephemeris Sync (-24h) -->
+<div class="absolute left-[33%] top-1/2 -translate-y-1/2 -translate-x-1/2 group cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover:flex whitespace-nowrap bg-surface-container-high text-secondary text-[10px] px-1.5 py-0.5 rounded border border-secondary/40 font-telemetry-sm">
+              Sensor Ephemeris Sync
+            </div>
+</div>
+<!-- Event Flag Marker 2: Sentinel-2 Pass (-6h) -->
+<div class="absolute left-[46%] top-1/2 -translate-y-1/2 -translate-x-1/2 group cursor-pointer">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<div class="absolute -top-7 left-1/2 -translate-x-1/2 hidden group-hover:flex whitespace-nowrap bg-surface-container-high text-tertiary text-[10px] px-1.5 py-0.5 rounded border border-tertiary/40 font-telemetry-sm">
+              Sentinel-2B Conjunction Cleared
+            </div>
+</div>
+<!-- Event Flag Marker 3: CRITICAL TCA (+5h 12m) -->
+<div class="absolute left-[54%] top-1/2 -translate-y-1/2 -translate-x-1/2 group cursor-pointer">
+<div class="w-3 h-3 rounded-full bg-error border-2 border-surface animate-ping absolute"></div>
+<div class="w-3 h-3 rounded-full bg-error border-2 border-surface"></div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 flex whitespace-nowrap bg-error text-on-error text-[10px] font-bold px-1.5 py-0.5 rounded shadow-lg font-telemetry-sm">
+              TCA: --
+            </div>
+</div>
+<!-- Current Epoch Playhead Drag Handle (NOW = 50%) -->
+<div class="absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 cursor-ew-resize group">
+<div class="w-4 h-6 bg-primary border-2 border-surface rounded shadow-[0_0_12px_#21d4fd] flex items-center justify-center">
+<div class="w-0.5 h-3 bg-surface-container-lowest"></div>
+</div>
+<div class="absolute -bottom-6 left-1/2 -translate-x-1/2 font-telemetry-sm text-telemetry-sm text-primary font-bold whitespace-nowrap">
+              CURRENT EPOCH
+            </div>
+</div>
+</div>
+<!-- Timeline Tick Labels -->
+<div class="flex justify-between font-telemetry-sm text-telemetry-sm text-outline pt-2">
+<span>-72h (May 15)</span>
+<span>-48h</span>
+<span>-24h (May 17)</span>
+<span class="text-primary font-bold">14:32:08 UTC</span>
+<span class="text-error font-bold">+24h (May 19)</span>
+<span>+48h</span>
+<span>+72h (May 21)</span>
+</div>
+</div>
+<!-- Orbital Regime Altitude Strip (Bottom Reference) -->
+<div class="grid grid-cols-4 gap-2 pt-1 border-t border-outline-variant/30 text-[10px] font-telemetry-sm text-telemetry-sm">
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-outline">LEO (160 - 2,000 km):</span>
+<span class="text-on-surface font-semibold" data-api-regime-stat="LEO">-- objects (--%)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="text-outline">MEO (2,000 - 35,786 km):</span>
+<span class="text-on-surface font-semibold" data-api-regime-stat="MEO">-- objects (--%)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-outline">GEO (35,786 km Clarke):</span>
+<span class="text-on-surface font-semibold" data-api-regime-stat="GEO">-- objects (--%)</span>
+</div>
+<div class="flex items-center gap-2 bg-surface-container-lowest px-2 py-1 rounded">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-outline">RADAR COVERAGE:</span>
+<span class="text-outline font-bold" data-api-radar-coverage>--</span>
+</div>
+</div>
+</div>
+</div>
+</div></main></div><script src="../runtime-config.js?v=1" defer></script><script src="../data/dev-fixtures.js?v=1" defer></script><script src="../data-layer.js?v=2" defer></script><script src="../data-bindings.js?v=13" defer></script><script src="../app.js?v=20" defer></script>
+</body></html>
+
+
+
+
+
+
+
+
+
+
+

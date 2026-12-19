@@ -1,0 +1,549 @@
+<!DOCTYPE html><html class="dark" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "tertiary-fixed-dim": "#48dead", "on-secondary-fixed": "#00174b", "on-primary-container": "#00586b", "outline": "#859398", "tertiary-container": "#43daaa", "on-error-container": "#ffdad6", "on-tertiary-container": "#005c43", "on-tertiary-fixed": "#002116", "on-secondary": "#002a77", "secondary-fixed-dim": "#b4c5ff", "error": "#ffb4ab", "on-tertiary": "#003828", "surface": "#061423", "secondary": "#b4c5ff", "surface-tint": "#37d7ff", "tertiary-fixed": "#6afbc9", "surface-container-high": "#1d2b3b", "primary-fixed": "#b3ebff", "error-container": "#93000a", "on-surface-variant": "#bbc9ce", "surface-container": "#132030", "primary": "#a8e9ff", "surface-dim": "#061423", "on-secondary-container": "#c8d3ff", "on-primary-fixed-variant": "#004e5f", "primary-fixed-dim": "#37d7ff", "primary-container": "#21d4fd", "on-tertiary-fixed-variant": "#00513b", "background": "#061423", "on-error": "#690005", "surface-container-highest": "#283646", "outline-variant": "#3c494e", "on-background": "#d5e4f9", "surface-variant": "#283646", "surface-bright": "#2d3a4b", "inverse-primary": "#00677d", "surface-container-lowest": "#020f1e", "secondary-container": "#0051d5", "inverse-surface": "#d5e4f9", "on-primary-fixed": "#001f27", "inverse-on-surface": "#243142", "surface-container-low": "#0e1c2c", "on-primary": "#003642", "on-surface": "#d5e4f9", "secondary-fixed": "#dbe1ff", "tertiary": "#66f7c5", "on-secondary-fixed-variant": "#003ea7" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-md": "1rem", "space-xl": "2rem", "gutter": "1rem", "space-sm": "0.5rem", "gutter-desktop": "1.5rem", "margin-desktop": "2rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin": "1rem" }, "fontFamily": { "telemetry-md": [ "monospace" ], "body-md": [ "Inter" ], "body-sm": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "telemetry-sm": [ "monospace" ], "label-md": [ "Inter" ], "headline-xl-mobile": [ "Space Grotesk" ], "headline-xl": [ "Space Grotesk" ], "label-sm": [ "Inter" ], "telemetry-lg": [ "monospace" ], "headline-sm": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ], "body-lg": [ "Inter" ] }, "fontSize": { "telemetry-md": [ "13px", { "lineHeight": "18px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ], "headline-lg": [ "26px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "telemetry-sm": [ "11px", { "lineHeight": "14px", "letterSpacing": "0.01em", "fontWeight": "400" } ], "label-md": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "500" } ], "headline-xl-mobile": [ "28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "headline-xl": [ "36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "label-sm": [ "10px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "telemetry-lg": [ "16px", { "lineHeight": "22px", "letterSpacing": "0.02em", "fontWeight": "600" } ], "headline-sm": [ "16px", { "lineHeight": "22px", "fontWeight": "500" } ], "headline-md": [ "20px", { "lineHeight": "26px", "fontWeight": "500" } ], "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-64 bg-surface-container-lowest z-50 flex flex-col border-r border-outline-variant/60 shadow-[0_1px_8px_rgba(0,0,0,0.4)]"><div class="h-16 px-space-md flex items-center gap-space-sm border-b border-outline-variant/40 shrink-0"><img alt="DEBRIS AI Aerospace Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida/ALJJyrCYDZh31daySC-t4eNx6CxPJXrE-J1puS061YN5wTi818b8VKu9qHZ1liyXv9HHtDnIhhRAbkXdryWRgQSwI6R1V7Pns7zmNUpuomwkP99oI7_CscXmrDOWhqtmPEfyOAACAYGur_2sZeO1mP0p4QWSjvnHOh1CbkgQXXgUFEgNiXp6JCJLx8zkKHdCxqa1zq68HV5a8w9iQ0y_pqTX9-KJs80qaAjewOhLBSiBuuqR"><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-wider uppercase text-primary font-bold leading-none">DEBRIS AI</span><span class="font-telemetry-sm text-telemetry-sm text-tertiary-container uppercase tracking-widest mt-0.5">ORBITAL INTEL</span></div></div><div class="flex-1 overflow-y-auto py-space-sm"><nav class="space-y-1 px-space-xs" data-active-classes="bg-surface-container-high text-primary font-headline-sm font-semibold border-l-2 border-primary-container"><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="overview" href="#">Overview</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="orbital-map" href="#">Orbital Map</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="object-catalog" href="#">Object Catalog</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="conjunction-analysis" href="#">Conjunction Analysis</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="ai-risk-assessment" href="#">AI Risk Assessment</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="historical-events" href="#">Historical Events</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="analytics-and-reports" href="#">Analytics &amp; Reports</a><a class="flex items-center px-space-sm py-2 rounded-r text-on-surface-variant font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all" data-path="system-monitoring" href="#">System Monitoring</a><a class="flex items-center px-space-sm py-2 rounded-r font-body-md text-body-md hover:bg-surface-container hover:text-on-surface transition-all bg-surface-container-high text-primary font-headline-sm font-semibold border-l-2 border-primary-container" data-path="settings" href="#">Settings</a></nav></div><div class="p-space-sm border-t border-outline-variant/40 bg-surface-container-lowest shrink-0 space-y-space-xs"><div class="p-space-xs rounded bg-surface-container-low border border-outline-variant/40 space-y-1 font-telemetry-sm text-telemetry-sm"><div class="flex items-center justify-between text-on-surface-variant"><span>BACKEND (FASTAPI)</span><span class="text-tertiary flex items-center gap-1 font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>ONLINE</span></div><div class="flex items-center justify-between text-on-surface-variant"><span>DATA STREAM</span><span class="text-secondary">SIM v2.4.1</span></div><div class="flex items-center justify-between text-outline"><span>BUILD RUNTIME</span><span>v1.4.0-PROD</span></div></div><div class="flex items-center gap-space-xs pt-1 px-1"><img alt="Flight Director Dr. A. Thorne" class="w-8 h-8 rounded-full object-cover border border-primary-container" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp-25fFi1IQvm1D7JoXYNmRUSgmNSW05RvAC-AnjAExIph-4cY_PHJbCL1Q56cFgEXOJQQRg7kS5VhsAyyo3y6pSkqRT-HIzAXCcog9Ub9TOrNttZi9kwNzycGj5hPr_GSlCXOFwbbzHZSAK_Lofak7S4gpbY0l0uc3K_n9izP_Hkksew_pXaQ8iDwCi6YPobpKUbwOCbhkZPUvaHbYS7FnPgGEznWF5FtE-42CVQ"><div class="flex flex-col min-w-0"><span class="font-label-md text-label-md text-on-surface truncate">Dr. A. Thorne</span><span class="font-telemetry-sm text-telemetry-sm text-outline truncate">Flight Director</span></div></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface-container-low/90 backdrop-blur-xl border-b border-outline-variant/60 shadow-[0_1px_8px_rgba(0,0,0,0.4)] z-40 px-space-lg flex items-center justify-between gap-space-md"><div class="flex items-center gap-space-sm"><span class="font-telemetry-md text-telemetry-md text-outline uppercase">DEBRIS AI</span><span class="text-outline-variant">/</span><span class="font-headline-sm text-headline-sm text-primary uppercase font-medium">SPACE SITUATIONAL AWARENESS</span></div><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-1.5 px-space-xs py-0.5 border border-dashed border-secondary/60 rounded bg-surface-container text-secondary font-telemetry-sm text-telemetry-sm"><span class="w-2 h-2 rounded-full bg-secondary"></span>MODE: DEMONSTRATION DATA (SIMULATED)</div><div class="relative flex items-center w-64 lg:w-80"><span class="material-symbols-outlined absolute left-3 text-outline text-[18px]">search</span><input class="w-full bg-surface-container border border-outline-variant rounded pl-9 pr-3 py-1 font-telemetry-sm text-telemetry-sm text-on-surface placeholder:text-outline focus:border-primary-container focus:outline-none" placeholder="Search Catalog / Telemetry / Events..." type="text"></div><div class="hidden md:flex items-center gap-1 text-on-surface-variant font-telemetry-sm text-telemetry-sm border-r border-outline-variant pr-space-md"><span class="material-symbols-outlined text-[16px] text-tertiary">sync</span>SGP4 SYNC: 14s ago</div><button aria-label="Notifications" class="relative p-1 text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span></button><div class="hidden lg:flex items-center font-telemetry-md text-telemetry-md text-primary font-semibold tracking-wide px-space-xs py-0.5 rounded bg-surface-container-high border border-outline-variant/40">2025-05-18 14:32:08 UTC</div><div class="flex items-center gap-space-xs"><img alt="Flight Director Dr. A. Thorne" class="w-8 h-8 rounded-full object-cover border border-tertiary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp-25fFi1IQvm1D7JoXYNmRUSgmNSW05RvAC-AnjAExIph-4cY_PHJbCL1Q56cFgEXOJQQRg7kS5VhsAyyo3y6pSkqRT-HIzAXCcog9Ub9TOrNttZi9kwNzycGj5hPr_GSlCXOFwbbzHZSAK_Lofak7S4gpbY0l0uc3K_n9izP_Hkksew_pXaQ8iDwCi6YPobpKUbwOCbhkZPUvaHbYS7FnPgGEznWF5FtE-42CVQ"><span class="w-2 h-2 rounded-full bg-tertiary"></span></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Operational Sub-Header & Live Status Strip -->
+<div class="px-space-lg py-space-md md:py-space-lg bg-surface-container-lowest border-b border-outline-variant/60 flex flex-col items-start gap-4 w-full"><div class="flex flex-col space-y-1.5 w-full"><div class="inline-flex items-center gap-2 text-primary font-telemetry-sm text-telemetry-sm uppercase tracking-wider pb-0.5"><span class="w-2 h-2 rounded-full bg-primary-container animate-pulse shadow-[0_0_8px_#21d4fd] shrink-0"></span><span class="text-primary font-medium">ASTRODYNAMICS MISSION CONTROL</span><span class="text-outline-variant font-mono">//</span><span class="text-outline font-mono">CONSTELLATION FLIGHT RULES &amp; CAM POLICIES</span></div><h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Operational Settings &amp; Fleet Orbit Configurations</h1><p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">Establish autonomous collision avoidance maneuver (CAM) escalation thresholds, sensor fusion priorities, ephemeris propagation integrators, and fleet-specific screening keep-out envelopes.</p></div><div class="flex flex-wrap items-center gap-space-sm pt-2 w-full"><div class="hidden sm:flex items-center gap-1.5 px-space-sm py-2 rounded bg-surface-container-high border border-outline-variant/60 font-telemetry-sm text-telemetry-sm text-tertiary shrink-0"><span class="material-symbols-outlined text-[15px] text-tertiary">lock</span><span class="tracking-wide">CONFIG SYNC: 12/12 FLEETS LOCKED</span><span class="text-outline text-[10px] ml-1">(AES-256 GCM)</span></div><button class="px-space-md py-2 rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5 border border-outline-variant/40 shrink-0"><span class="material-symbols-outlined text-[16px] text-secondary">history</span><span>NASA CARA Baseline</span></button><button class="px-space-md py-2 rounded bg-surface-container text-on-surface font-label-md text-label-md hover:bg-surface-container-high transition-colors flex items-center gap-1.5 border border-outline-variant/40 shrink-0"><span class="material-symbols-outlined text-[16px] text-outline">file_download</span><span>Export CCSDS JSON</span></button><button class="px-space-lg py-2 rounded bg-primary-container text-on-primary font-label-md text-label-md font-semibold tracking-wide hover:shadow-[0_0_16px_rgba(33,212,253,0.5)] transition-all flex items-center gap-1.5 shrink-0" id="save-btn"><span class="material-symbols-outlined text-[18px]">verified</span><span>Commit Operational Flight Rules</span></button></div></div>
+<!-- Operational KPI / Threshold Metric Bar -->
+<div class="px-space-lg py-space-md grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md bg-surface-container-low border-b border-outline-variant/40"><!-- Card 1 -->
+<div class="p-space-md rounded-lg bg-surface-container border border-outline-variant/50 relative overflow-hidden flex flex-col justify-between hover:border-outline-variant/60 transition-colors shadow-sm min-h-[148px]">
+  <div class="flex items-center justify-between gap-2">
+    <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">CAM TRIGGER THRESHOLD</span>
+    <span class="px-1.5 py-0.5 rounded text-[10px] font-telemetry-sm bg-error/15 text-error border border-error/30 font-semibold shrink-0">ACTIONABLE Pc</span>
+  </div>
+  <div class="my-2 flex items-baseline gap-2">
+    <span class="font-headline-xl text-headline-xl text-error font-semibold tracking-tight leading-none">1.0e-4</span>
+    <span class="font-telemetry-sm text-telemetry-sm text-outline truncate">P<sub>c</sub> (Foster 2D)</span>
+  </div>
+  <div class="flex items-center justify-between text-on-surface-variant font-telemetry-sm text-telemetry-sm pt-2 border-t border-outline-variant/30">
+    <span class="truncate">Akella-Alfriend 3D Active</span>
+    <span class="text-tertiary font-semibold tracking-wide shrink-0">ENFORCED</span>
+  </div>
+</div>
+<!-- Card 2 -->
+<div class="p-space-md rounded-lg bg-surface-container border border-outline-variant/50 relative overflow-hidden flex flex-col justify-between hover:border-outline-variant/60 transition-colors shadow-sm min-h-[148px]">
+  <div class="flex items-center justify-between gap-2">
+    <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">LOOKAHEAD HORIZON</span>
+    <span class="px-1.5 py-0.5 rounded text-[10px] font-telemetry-sm bg-primary/10 text-primary border border-primary/20 shrink-0">CADENCE: 60s</span>
+  </div>
+  <div class="my-2 flex items-baseline gap-2">
+    <span class="font-headline-xl text-headline-xl text-primary font-semibold tracking-tight leading-none">72.0</span>
+    <span class="font-telemetry-sm text-telemetry-sm text-outline truncate">hrs [TCA Window]</span>
+  </div>
+  <div class="flex items-center justify-between text-on-surface-variant font-telemetry-sm text-telemetry-sm pt-2 border-t border-outline-variant/30">
+    <span class="truncate">Batch Orbit Screener</span>
+    <span class="text-primary font-semibold shrink-0">1,440 Passes/Day</span>
+  </div>
+</div>
+<!-- Card 3 -->
+<div class="p-space-md rounded-lg bg-surface-container border border-outline-variant/50 relative overflow-hidden flex flex-col justify-between hover:border-outline-variant/60 transition-colors shadow-sm min-h-[148px]">
+  <div class="flex items-center justify-between gap-2">
+    <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">HARD-BODY RADIUS (HBR)</span>
+    <span class="px-1.5 py-0.5 rounded text-[10px] font-telemetry-sm bg-secondary/15 text-secondary border border-secondary/30 shrink-0">SPHERICAL + 3σ</span>
+  </div>
+  <div class="my-2 flex items-baseline gap-2">
+    <span class="font-headline-xl text-headline-xl text-secondary-fixed font-semibold tracking-tight leading-none">25.0</span>
+    <span class="font-telemetry-sm text-telemetry-sm text-outline truncate">meters [Combined HBR]</span>
+  </div>
+  <div class="flex items-center justify-between text-on-surface-variant font-telemetry-sm text-telemetry-sm pt-2 border-t border-outline-variant/30">
+    <span class="truncate">Base Span: 4.8m</span>
+    <span class="text-outline shrink-0">Pad: 20.2m</span>
+  </div>
+</div>
+<!-- Card 4 -->
+<div class="p-space-md rounded-lg bg-surface-container border border-outline-variant/50 relative overflow-hidden flex flex-col justify-between hover:border-outline-variant/60 transition-colors shadow-sm min-h-[148px]">
+  <div class="flex items-center justify-between gap-2">
+    <span class="font-label-sm text-label-sm uppercase tracking-wider text-outline truncate">PROPAGATION ENGINE</span>
+    <span class="px-1.5 py-0.5 rounded text-[10px] font-telemetry-sm bg-tertiary/15 text-tertiary border border-tertiary/30 shrink-0">NUMERICAL 8(9)</span>
+  </div>
+  <div class="my-2 flex items-baseline gap-2 flex-wrap min-w-0">
+    <span class="font-headline-lg text-headline-lg text-tertiary font-semibold tracking-tight leading-none">HPOP RK8(9)</span>
+    <span class="font-telemetry-sm text-telemetry-sm text-outline">NRLMSISE-00</span>
+  </div>
+  <div class="flex items-center justify-between text-on-surface-variant font-telemetry-sm text-telemetry-sm pt-2 border-t border-outline-variant/30">
+    <span class="truncate">Geopotential EGM08: 70×70</span>
+    <span class="text-tertiary font-semibold shrink-0">STABLE</span>
+  </div>
+</div></div>
+<!-- Aerospace Segmented Mode Tabs -->
+<div class="px-space-lg bg-surface border-b border-outline-variant/50 py-2.5 flex flex-col gap-2"><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><button class="px-3 py-2 rounded font-label-md text-label-md bg-surface-container-high text-primary font-semibold border-b-2 border-primary-container flex items-center justify-center gap-1.5 shrink-0 truncate"><span class="material-symbols-outlined text-[16px]">security</span><span class="truncate">Collision Avoidance &amp; Risk Thresholds</span></button><button class="px-3 py-2 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5 shrink-0 truncate border border-outline-variant/30"><span class="material-symbols-outlined text-[16px]">public</span><span class="truncate">Monitored Fleet Constellations</span></button><button class="px-3 py-2 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5 shrink-0 truncate border border-outline-variant/30"><span class="material-symbols-outlined text-[16px]">biotech</span><span class="truncate">Astrodynamic Propagation Engine</span></button></div><div class="grid grid-cols-1 sm:grid-cols-3 gap-2"><button class="px-3 py-2 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5 shrink-0 truncate border border-outline-variant/30"><span class="material-symbols-outlined text-[16px]">sensors</span><span class="truncate">Sensor Tasking &amp; SSN API</span></button><button class="px-3 py-2 rounded font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center gap-1.5 shrink-0 truncate border border-outline-variant/30"><span class="material-symbols-outlined text-[16px]">notifications_active</span><span class="truncate">Operator Alert Matrix</span></button><div class="flex items-center justify-center gap-1.5 font-telemetry-sm text-telemetry-sm text-outline shrink-0 py-2 px-3 rounded bg-surface-container-low border border-outline-variant/40"><span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span><span class="tracking-wide truncate">EPHEMERIS REFRESH CADENCE: 300s</span></div></div></div>
+<!-- Main Grid Workspace (2-Column Aerospace Cockpit Layout) -->
+<div class="p-space-lg grid grid-cols-1 xl:grid-cols-12 gap-space-lg">
+<!-- LEFT COLUMN (7 Cols / ~58%) -->
+<div class="xl:col-span-7 flex flex-col space-y-space-lg">
+<!-- SECTION A: CAM FLIGHT RULES & ESCALATION MATRIX -->
+<div class="rounded-lg bg-surface-container border border-outline-variant/60 overflow-hidden shadow-sm">
+<div class="px-space-md py-space-sm bg-surface-container-high border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">warning_amber</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-wide">Autonomous CAM Escalation Matrix &amp; Trigger Bands</span>
+</div>
+<span class="px-2 py-0.5 rounded font-telemetry-sm text-telemetry-sm bg-surface-container-lowest text-tertiary border border-outline-variant/40">FLIGHT RULE REV 9.4</span>
+</div>
+<div class="p-space-md space-y-space-md">
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+            Define mathematical gating for automated maneuver generation. When computed conjunction risk reaches specified probability thresholds, the autonomous flight computer will execute sequential CAM state transitions.
+          </p>
+<!-- Probability Tier Configuration Cards -->
+<div class="space-y-space-xs">
+<!-- Critical Tier -->
+<div class="p-space-sm rounded bg-surface-container-low border-l-4 border-l-error border border-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-error/20 text-error font-telemetry-sm text-telemetry-sm font-bold">TIER 1 CRITICAL</span>
+<span class="font-telemetry-md text-telemetry-md text-on-surface font-semibold">P<sub>c</sub> ≥ 1.0e-4</span>
+<span class="text-outline text-telemetry-sm">(1 in 10,000)</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Autonomous maneuver vector calculated. Uplink queue armed. Priority SSN laser radar tasking locked. Flight Director high-priority push dispatch.
+                </span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<span class="font-telemetry-sm text-telemetry-sm text-error bg-error/10 px-2 py-1 rounded border border-error/30 font-medium">AUTO-BURN ARMED</span>
+</div>
+</div>
+<!-- Watch Tier -->
+<div class="p-space-sm rounded bg-surface-container-low border-l-4 border-l-secondary border border-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-secondary/20 text-secondary font-telemetry-sm text-telemetry-sm font-bold">TIER 2 WATCH</span>
+<span class="font-telemetry-md text-telemetry-md text-on-surface font-semibold">1.0e-6 ≤ P<sub>c</sub> &lt; 1.0e-4</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Ephemeris refresh rate accelerated to 60s. Generate candidate delta-V trade space (±V, ±R, ±C). Secondary optical tracking assigned.
+                </span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<span class="font-telemetry-sm text-telemetry-sm text-secondary bg-secondary/10 px-2 py-1 rounded border border-secondary/30 font-medium">SIMULATION READY</span>
+</div>
+</div>
+<!-- Screening Tier -->
+<div class="p-space-sm rounded bg-surface-container-low border-l-4 border-l-tertiary border border-outline-variant/40 flex flex-col md:flex-row md:items-center justify-between gap-space-sm">
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-2">
+<span class="px-1.5 py-0.5 rounded bg-tertiary/20 text-tertiary font-telemetry-sm text-telemetry-sm font-bold">TIER 3 MONITORED</span>
+<span class="font-telemetry-md text-telemetry-md text-on-surface font-semibold">P<sub>c</sub> &lt; 1.0e-6</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                  Passive logging in orbital conjunction buffer. Sieve analysis maintains 7-day state vector projection without thruster perturbation.
+                </span>
+</div>
+<div class="flex items-center gap-space-xs shrink-0 self-end md:self-center">
+<span class="font-telemetry-sm text-telemetry-sm text-tertiary bg-tertiary/10 px-2 py-1 rounded border border-tertiary/30 font-medium">PASSIVE PASS</span>
+</div>
+</div>
+</div>
+<!-- Coordinate Miss Distance Tolerances -->
+<div class="pt-space-sm border-t border-outline-variant/40">
+<span class="font-label-md text-label-md uppercase tracking-wider text-primary font-semibold block mb-2">Conjunction Miss Distance Tolerances (RIC Frame)</span>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="p-space-xs px-space-sm bg-surface-container-low rounded border border-outline-variant/50">
+<label class="font-telemetry-sm text-telemetry-sm text-outline block">Radial Miss Threshold (ΔR)</label>
+<div class="flex items-baseline gap-1 mt-1">
+<input class="w-20 bg-surface border border-outline-variant rounded px-2 py-1 font-telemetry-md text-telemetry-md text-on-surface focus:border-primary-container focus:outline-none" type="number" value="50.0">
+<span class="font-telemetry-sm text-telemetry-sm text-outline">meters</span>
+</div>
+</div>
+<div class="p-space-xs px-space-sm bg-surface-container-low rounded border border-outline-variant/50">
+<label class="font-telemetry-sm text-telemetry-sm text-outline block">In-Track Miss Threshold (ΔI)</label>
+<div class="flex items-baseline gap-1 mt-1">
+<input class="w-20 bg-surface border border-outline-variant rounded px-2 py-1 font-telemetry-md text-telemetry-md text-on-surface focus:border-primary-container focus:outline-none" type="number" value="150.0">
+<span class="font-telemetry-sm text-telemetry-sm text-outline">meters</span>
+</div>
+</div>
+<div class="p-space-xs px-space-sm bg-surface-container-low rounded border border-outline-variant/50">
+<label class="font-telemetry-sm text-telemetry-sm text-outline block">Cross-Track Miss Threshold (ΔC)</label>
+<div class="flex items-baseline gap-1 mt-1">
+<input class="w-20 bg-surface border border-outline-variant rounded px-2 py-1 font-telemetry-md text-telemetry-md text-on-surface focus:border-primary-container focus:outline-none" type="number" value="100.0">
+<span class="font-telemetry-sm text-telemetry-sm text-outline">meters</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Maneuver Planning Horizon & Safety Toggles -->
+<div class="pt-space-sm border-t border-outline-variant/40 space-y-space-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm p-space-sm bg-surface-container-low rounded border border-outline-variant/40">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-medium">CAM Execution Cutoff Time-to-Closest-Approach (TCA)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Minimum lead time window before conjunction epoch for electric/chemical thruster warmup &amp; burn initiation.</span>
+</div>
+<div class="flex items-center gap-2 shrink-0">
+<span class="font-telemetry-md text-telemetry-md text-primary font-semibold">TCA −</span>
+<input class="w-16 bg-surface border border-outline-variant rounded px-2 py-1 font-telemetry-md text-telemetry-md text-on-surface text-right focus:border-primary-container focus:outline-none" step="0.5" type="number" value="18.0">
+<span class="font-telemetry-sm text-telemetry-sm text-outline">hours</span>
+</div>
+</div>
+<!-- Operational Gating Toggles -->
+<div class="space-y-space-xs pt-1">
+<label class="flex items-center justify-between p-space-sm rounded bg-surface-container-low border border-outline-variant/30 hover:border-outline-variant/60 cursor-pointer transition-colors">
+<div class="flex flex-col pr-4">
+<span class="font-label-md text-label-md text-on-surface font-medium">Autonomous Thruster Command Dispatch (Direct Telemetry Uplink)</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">Authorizes AI engine to sign and dispatch CCSDS command telecommand packets without manual push confirmations for Tier 1 events.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-space-sm rounded bg-surface-container-low border border-outline-variant/30 hover:border-outline-variant/60 cursor-pointer transition-colors">
+<div class="flex flex-col pr-4">
+<span class="font-label-md text-label-md text-on-surface font-medium">Enforce Dual Flight Director Signoff for Crewed Orbit Regimes</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">Forces cryptographic biometric co-authorization for ISS, Tiangong, and commercial habitat conjunction mitigation maneuvers.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</div>
+</label>
+<label class="flex items-center justify-between p-space-sm rounded bg-surface-container-low border border-outline-variant/30 hover:border-outline-variant/60 cursor-pointer transition-colors">
+<div class="flex flex-col pr-4">
+<span class="font-label-md text-label-md text-on-surface font-medium">Dynamic Atmospheric Drag Recalibration under High Solar Flux (Kp &gt; 5.0)</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">Increases ballistics coefficient (BSTAR) covariance bounds by 45% during geomagnetic storms and solar coronal mass ejections.</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox">
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary-container after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-on-surface after:border-outline-variant after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION B: MONITORED FLEET CONSTELLATIONS & ASSET ROSTER -->
+<div class="rounded-lg bg-surface-container border border-outline-variant/60 overflow-hidden shadow-sm">
+<div class="px-space-md py-space-sm bg-surface-container-high border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-secondary text-[20px]">hub</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-wide">Monitored Fleet Constellations &amp; Screening Envelopes</span>
+</div>
+<button class="px-space-sm py-1 rounded bg-primary-container/20 text-primary border border-primary/40 font-telemetry-sm text-telemetry-sm hover:bg-primary-container/30 transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">add</span>
+<span>Register Fleet Profile</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-lowest border-b border-outline-variant/60 font-label-sm text-label-sm text-outline uppercase tracking-wider">
+<th class="py-2.5 px-space-md">Constellation Fleet / Regime</th>
+<th class="py-2.5 px-space-md">Altitude Band</th>
+<th class="py-2.5 px-space-md text-center">Active Assets</th>
+<th class="py-2.5 px-space-md">CAM Autonomy Mode</th>
+<th class="py-2.5 px-space-md">Priority Tier</th>
+<th class="py-2.5 px-space-md text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30 font-telemetry-sm text-telemetry-sm">
+<!-- Fleet 1 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">Starlink Fleet (Shell 4)</span>
+</div>
+<span class="text-outline text-telemetry-sm pl-4">Operator: SpaceX // NORAD Idx: 44000+</span>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono">
+                  530 – 550 km <span class="text-[10px] text-outline">(LEO 53.2°)</span>
+</td>
+<td class="py-space-sm px-space-md text-center text-primary font-bold">
+                  4,210
+                </td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-tertiary/15 text-tertiary border border-tertiary/30 font-medium">FULL AUTO-CAM</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary border border-primary/30">Tier 1 Operational</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="p-1 hover:text-primary transition-colors text-outline" title="Edit Parameters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</td>
+</tr>
+<!-- Fleet 2 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">OneWeb Gen-1 Constellation</span>
+</div>
+<span class="text-outline text-telemetry-sm pl-4">Operator: Eutelsat OneWeb // Polar Mesh</span>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono">
+                  1,200 km <span class="text-[10px] text-outline">(Polar LEO 87.9°)</span>
+</td>
+<td class="py-space-sm px-space-md text-center text-primary font-bold">
+                  648
+                </td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30 font-medium">SEMI-AUTO (HITL)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-primary border border-primary/30">Tier 1 Operational</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="p-1 hover:text-primary transition-colors text-outline" title="Edit Parameters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</td>
+</tr>
+<!-- Fleet 3 -->
+<tr class="bg-error/5 hover:bg-error/10 transition-colors border-l-2 border-l-error">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+<span class="font-headline-sm text-body-md text-error font-semibold">ISS &amp; Commercial Habitats</span>
+</div>
+<span class="text-outline text-telemetry-sm pl-4">Regime: NASA CARA / Roscosmos Direct</span>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono">
+                  415 – 425 km <span class="text-[10px] text-outline">(LEO 51.6°)</span>
+</td>
+<td class="py-space-sm px-space-md text-center text-error font-bold">
+                  3
+                </td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-error/20 text-error border border-error/40 font-medium">MANUAL LOCKOUT</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-error/20 text-error border border-error/50 font-bold">CRITICAL MAX</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="p-1 hover:text-error transition-colors text-outline" title="Edit Parameters">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+</td>
+</tr>
+<!-- Fleet 4 -->
+<tr class="hover:bg-surface-container-high/40 transition-colors">
+<td class="py-space-sm px-space-md">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-tertiary-container"></span>
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">GPS III Space Vehicles (USSF)</span>
+</div>
+<span class="text-outline text-telemetry-sm pl-4">Operator: 2nd SOPS // Medium Earth Orbit</span>
+</td>
+<td class="py-space-sm px-space-md text-on-surface-variant font-mono">
+                  20,200 km <span class="text-[10px] text-outline">(MEO 55.0°)</span>
+</td>
+<td class="py-space-sm px-space-md text-center text-primary font-bold">
+                  31
+                </td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-secondary/15 text-secondary border border-secondary/30 font-medium">SEMI-AUTO (HITL)</span>
+</td>
+<td class="py-space-sm px-space-md">
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant border border-outline-variant/40">Tier 2 Strategic</span>
+</td>
+<td class="py-space-sm px-space-md text-right">
+<button class="p-1 hover:text-primary transition-colors text-outline" title="Edit Parameters">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-space-sm bg-surface-container-low border-t border-outline-variant/40 flex items-center justify-between text-telemetry-sm text-outline">
+<span>Total Monitored Spacecraft Assets Protected: <strong class="text-primary">4,892 active nodes</strong></span>
+<span class="text-tertiary">100% Ephemeris Integrity Validated</span>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN (5 Cols / ~42%) -->
+<div class="xl:col-span-5 flex flex-col space-y-space-lg">
+<!-- SECTION C: ASTRODYNAMIC PROPAGATION ENGINE & FORCES -->
+<div class="rounded-lg bg-surface-container border border-outline-variant/60 overflow-hidden shadow-sm">
+<div class="px-space-md py-space-sm bg-surface-container-high border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-tertiary text-[20px]">science</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-wide">Astrodynamic Numerical Integrator</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-primary px-2 py-0.5 rounded bg-primary/10 border border-primary/20">GPU-ACCELERATED</span>
+</div>
+<div class="p-space-md space-y-space-sm font-body-sm text-body-sm">
+<!-- Integrator Core Picker -->
+<div>
+<label class="block font-label-md text-label-md text-on-surface mb-1">Orbital Propagation Core Integrator</label>
+<select class="w-full bg-surface-container-low border border-outline-variant rounded p-2 font-telemetry-md text-telemetry-md text-primary focus:border-primary-container focus:outline-none">
+<option selected="">HPOP RK8(9) - High-Precision Orbit Propagator (Adaptive Step Runge-Kutta 8/9)</option>
+<option>Cowell 12th-Order Numerical Predictor-Corrector</option>
+<option>SGP4 / SDP4 Extended Analytical (NORAD TLE Ingestion)</option>
+<option>Dormand-Prince DP8(7) Symplectic Integrator</option>
+</select>
+</div>
+<!-- Geopotential Gravity Model -->
+<div class="grid grid-cols-2 gap-space-sm pt-1">
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Earth Gravitational Harmonic</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded px-2 py-1.5 font-telemetry-sm text-telemetry-sm text-on-surface" readonly="" type="text" value="EGM2008 (70x70 Spherical)">
+</div>
+<div>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-1">Atmospheric Model</label>
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded px-2 py-1.5 font-telemetry-sm text-telemetry-sm text-on-surface" readonly="" type="text" value="NRLMSISE-00 + SWPC F10.7">
+</div>
+</div>
+<!-- Perturbative Forces Checklist -->
+<div class="pt-space-sm border-t border-outline-variant/40 space-y-2">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-outline block">Applied Orbital Perturbative Accelerations</span>
+<div class="grid grid-cols-2 gap-2 text-telemetry-sm">
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-low border border-outline-variant/30 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary-container focus:ring-0" type="checkbox">
+<span class="text-on-surface">Third-Body Solar (JPL DE440)</span>
+</label>
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-low border border-outline-variant/30 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary-container focus:ring-0" type="checkbox">
+<span class="text-on-surface">Third-Body Lunar Gravity</span>
+</label>
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-low border border-outline-variant/30 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary-container focus:ring-0" type="checkbox">
+<span class="text-on-surface">Solar Radiation Pressure (SRP)</span>
+</label>
+<label class="flex items-center gap-2 p-1.5 rounded bg-surface-container-low border border-outline-variant/30 cursor-pointer">
+<input checked="" class="rounded border-outline text-primary-container focus:ring-0" type="checkbox">
+<span class="text-on-surface">Solid Earth Tides &amp; Ocean Pole</span>
+</label>
+</div>
+</div>
+<!-- SRP Cannonball Parameters -->
+<div class="p-space-sm bg-surface-container-low rounded border border-outline-variant/40 flex items-center justify-between text-telemetry-sm">
+<span class="text-on-surface-variant">SRP Cannonball Coefficient (C<sub>R</sub> × A/m):</span>
+<span class="font-mono text-primary font-bold">1.25 × 0.0184 m²/kg</span>
+</div>
+</div>
+</div>
+<!-- SECTION D: SENSOR TELEMETRY & API INGESTION CREDENTIALS -->
+<div class="rounded-lg bg-surface-container border border-outline-variant/60 overflow-hidden shadow-sm">
+<div class="px-space-md py-space-sm bg-surface-container-high border-b border-outline-variant/60 flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary text-[20px]">cloud_sync</span>
+<span class="font-headline-sm text-headline-sm text-on-surface font-semibold tracking-wide">SSN Telemetry &amp; CDM Webhooks</span>
+</div>
+<span class="w-2.5 h-2.5 rounded-full bg-tertiary animate-pulse" title="Socket Listening"></span>
+</div>
+<div class="p-space-md space-y-space-sm">
+<!-- Feed 1: 18 SDS -->
+<div class="p-space-sm rounded bg-surface-container-low border border-outline-variant/40 flex items-center justify-between">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">18th SDS Space-Track.org REST API</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-tertiary/15 text-tertiary border border-tertiary/30 font-semibold font-telemetry-sm">CONNECTED</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-outline truncate mt-0.5">Stream: /basicspacedata/query/class/cdm | Polling: 300s</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-telemetry-sm text-telemetry-sm text-primary font-bold">28/30 req/min</span>
+</div>
+</div>
+<!-- Feed 2: ESA SOCRATES -->
+<div class="p-space-sm rounded bg-surface-container-low border border-outline-variant/40 flex items-center justify-between">
+<div class="flex flex-col min-w-0 pr-2">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-body-md text-on-surface font-semibold">ESA DISCOS / SOCRATES Feeder</span>
+<span class="px-1.5 py-0.5 rounded text-[10px] bg-tertiary/15 text-tertiary border border-tertiary/30 font-semibold font-telemetry-sm">CONNECTED</span>
+</div>
+<span class="font-telemetry-sm text-telemetry-sm text-outline truncate mt-0.5">Ingest: ESA Space Debris Conjunction Warning Matrix</span>
+</div>
+<div class="text-right shrink-0">
+<span class="font-telemetry-sm text-telemetry-sm text-secondary font-bold">0.42s latency</span>
+</div>
+</div>
+<!-- Feed 3: Operator Webhook -->
+<div class="p-space-sm rounded bg-surface-container-low border border-outline-variant/40 flex flex-col space-y-1">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-label-md text-on-surface font-medium">Operator CDM Ingest Webhook (CCSDS 508.0-B-1)</span>
+<span class="font-telemetry-sm text-telemetry-sm text-outline">HMAC-SHA256</span>
+</div>
+<div class="flex items-center gap-2">
+<input class="w-full bg-surface-container-lowest border border-outline-variant/60 rounded px-2 py-1 font-telemetry-sm text-telemetry-sm text-outline truncate" readonly="" type="text" value="https://api.debris.aero/v1/cdm/ingest?token=sec_7f998a44b1c2">
+<button class="p-1.5 rounded bg-surface-container-high hover:bg-surface-bright text-on-surface transition-colors" title="Copy Webhook Endpoint">
+<span class="material-symbols-outlined text-[16px]">content_copy</span>
+</button>
+</div>
+</div>
+<!-- Stale Epoch Alert Slider -->
+<div class="pt-space-xs">
+<div class="flex justify-between items-center text-label-md mb-1">
+<span class="text-on-surface-variant font-label-md">Ephemeris Stale Epoch Alert Threshold</span>
+<span class="font-telemetry-md text-telemetry-md text-primary font-bold">24.0 hours</span>
+</div>
+<input class="w-full h-1.5 bg-surface-container-highest rounded-lg appearance-none cursor-pointer accent-primary-container" max="72" min="6" type="range" value="24">
+<div class="flex justify-between text-telemetry-sm text-outline mt-1">
+<span>6h (Tactical)</span>
+<span>24h (Standard Baseline)</span>
+<span>72h (Permissive)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- SECTION E: FLIGHT DIRECTOR CRYPTOGRAPHIC AUDIT LOG -->
+<div class="p-space-md rounded-lg bg-surface-container-lowest border border-outline-variant/50 space-y-space-xs font-telemetry-sm text-telemetry-sm">
+<div class="flex items-center justify-between text-on-surface pb-1 border-b border-outline-variant/30 font-headline-sm text-label-md">
+<span class="flex items-center gap-1.5 text-primary">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>FLIGHT DIRECTOR CRYPTOGRAPHIC AUDIT</span>
+</span>
+<span class="text-tertiary">ENFORCED</span>
+</div>
+<div class="flex items-center justify-between pt-1 text-on-surface-variant">
+<span class="text-outline">POLICY REVISION HASH:</span>
+<span class="font-mono text-primary truncate max-w-[200px]">SHA256: 9f8e4a2c07b14d...31ba</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">LAST AUTHORIZED COMMIT:</span>
+<span class="text-on-surface">2025-05-18 11:20:14 UTC</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">OPERATIONAL SIGNATORY:</span>
+<span class="text-secondary font-medium">Dr. A. Thorne (Flight Director, USSF/SSA)</span>
+</div>
+<div class="flex items-center justify-between text-on-surface-variant">
+<span class="text-outline">STANDARDS COMPLIANCE:</span>
+<span class="text-tertiary">NASA-STD-8719.14B // ISO 24113</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Operational Commit Feedback Modal / Toast (Simulated via script) -->
+<div class="hidden fixed bottom-6 right-6 z-50 p-space-md rounded bg-surface-container-high border border-primary-container text-on-surface shadow-[0_0_24px_rgba(33,212,253,0.3)] flex items-center gap-space-sm transition-all duration-300 transform translate-y-4" id="toast-banner">
+<span class="material-symbols-outlined text-primary text-[24px]">task_alt</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-primary font-bold">OPERATIONAL PARAMETERS APPLIED</span>
+<span class="font-telemetry-sm text-telemetry-sm text-on-surface-variant">SGP4/HPOP solvers synchronized. Ephemeris broadcast pushed to 12 active fleets.</span>
+</div>
+</div>
+</div>
+<script>
+  // Simple flight control micro-interaction for Save Changes
+  const saveBtn = document.getElementById('save-btn');
+  const toast = document.getElementById('toast-banner');
+
+  if (saveBtn && toast) {
+    saveBtn.addEventListener('click', () => {
+      saveBtn.disabled = true;
+      const originalHtml = saveBtn.innerHTML;
+      saveBtn.innerHTML = `
+        <span class="material-symbols-outlined text-[18px] animate-spin">refresh</span>
+        <span>COMMITTING CHECKSUM...</span>
+      `;
+      
+      setTimeout(() => {
+        saveBtn.disabled = false;
+        saveBtn.innerHTML = originalHtml;
+        toast.classList.remove('hidden', 'translate-y-4');
+        toast.classList.add('translate-y-0');
+
+        setTimeout(() => {
+          toast.classList.add('translate-y-4');
+          setTimeout(() => {
+            toast.classList.add('hidden');
+          }, 300);
+        }, 4000);
+      }, 700);
+    });
+  }
+</script></main></div>
+
+</body></html>
