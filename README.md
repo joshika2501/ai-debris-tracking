@@ -1,38 +1,226 @@
-# ai-debris-tracking
-🚀 AI-powered space debris tracking and satellite collision prediction using TLE data, orbital mechanics, and machine learning.
-# 🌌 AI-Powered Space Debris Tracking and Collision Prediction
+# Debris AI — Orbital Risk Intelligence
 
-This project leverages Artificial Intelligence and Machine Learning to detect potential collisions between satellites and space debris in Earth's orbit. Using publicly available orbital data (TLE - Two Line Element), we simulate satellite orbits, compute relative distances, and predict high-risk collision events.
+<p align="center">
+  <img src="https://img.shields.io/badge/DOMAIN-SPACE%20SITUATIONAL%20AWARENESS-5b2333?style=for-the-badge" alt="Space situational awareness" />
+  <img src="https://img.shields.io/badge/ORBIT%20ENGINE-SGP4-14243a?style=for-the-badge" alt="SGP4" />
+  <img src="https://img.shields.io/badge/ML-EXPERIMENTAL-5b2333?style=for-the-badge" alt="Experimental machine learning" />
+</p>
 
-## 🚀 Why This Project?
+<p align="center">
+  <strong>An experimental orbital-monitoring project combining SGP4 state propagation, relative-motion analysis, a baseline machine-learning classifier, and a multi-page space-operations dashboard.</strong>
+</p>
 
-As more satellites are launched into space, the risk of in-orbit collisions increases, threatening global communication, navigation, and observation systems. By applying AI to space situational awareness, this project aims to:
-- Predict close approaches or possible collisions
-- Improve satellite safety through early warnings
-- Contribute to sustainable and safe space operations
+<p align="center">
+  <a href="#overview">Overview</a> ·
+  <a href="#system-architecture">Architecture</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#important-technical-limitations">Limitations</a>
+</p>
 
-## 🧠 Core Features
+---
 
-- Parse and simulate orbits using TLE data
-- Compute satellite positions with `Skyfield`
-- Engineer features such as relative velocity, altitude, and distances
-- Train machine learning models (e.g., Random Forest, LSTM) for collision risk prediction
-- Visualize orbits and predicted events (optional: via Streamlit dashboard)
+## Overview
 
-## 🛠 Technologies Used
+Debris AI explores how orbital mechanics and machine learning can support space situational awareness. The Python workflow propagates two configured satellite records from Two-Line Element (TLE) data, derives relative position and velocity, creates a labelled dataset, and trains a logistic-regression baseline for a distance-threshold classification task.
 
-- Python
-- Machine Learning (Scikit-learn, TensorFlow)
-- Orbital Mechanics (Skyfield, SGP4)
-- Data Processing (NumPy, Pandas)
-- Visualization (Matplotlib, Plotly)
-- Dashboard (optional: Streamlit)
+A separate live-tracking script repeatedly evaluates the configured pair, estimates a linearised time to closest approach (TCA), combines model output with heuristic distance/TCA terms and a simplified uncertainty proxy, and writes a tracking log.
 
-## 📊 Dataset
+The repository also contains a static, multi-page dashboard concept for orbital monitoring, object cataloguing, conjunction analysis, risk assessment, historical events, analytics, and system monitoring.
 
-- TLE (Two Line Element) datasets from:
-  - [Celestrak](https://celestrak.org/)
-  - [Space-Track](https://www.space-track.org/)
-  - NASA public satellite data
+> **Research / prototype status:** this repository is an educational and experimental prototype, not an operational collision-avoidance system. The current data and model do not establish real-world collision probability or flight-safety performance. See [Important technical limitations](#important-technical-limitations) before interpreting any risk value.
 
-## 🗂️ Folder Structure
+## What is implemented
+
+| Component | Current implementation |
+| --- | --- |
+| Orbital propagation | Python scripts use the SGP4 implementation from the sgp4 package with two TLE pairs embedded in source. |
+| Relative-state features | Computes relative position, relative velocity, and Euclidean separation from propagated states. |
+| Dataset generation | Writes CSV samples with relative-state features, distance, and a distance-threshold label. |
+| ML baseline | Trains a scikit-learn logistic-regression classifier and serializes it with Joblib. |
+| Tracking loop | Repeatedly propagates the configured pair, calculates a linearised TCA estimate, scores samples, and appends CSV telemetry. |
+| Dashboard | Nine static HTML views with shared navigation, local interactions, filtering, and export helpers. |
+| API integration layer | Supports explicitly configured service endpoints and optional WebSocket/SSE updates; no backend endpoint is configured in the committed runtime settings. |
+
+## System architecture
+
+~~~mermaid
+flowchart TD
+    A["Two configured TLE records"] --> B["SGP4 propagation"]
+    B --> C["Position and velocity states"]
+    C --> D["Relative position / velocity"]
+    D --> E["Distance and TCA calculations"]
+    D --> F["CSV feature dataset"]
+    F --> G["Logistic-regression baseline"]
+    G --> H["Joblib model artifact"]
+    E --> I["Tracking loop"]
+    H --> I
+    I --> J["Heuristic risk fusion"]
+    I --> K["CSV tracking log"]
+    L["Static HTML dashboard"] --> M["Frontend data layer"]
+    M --> N["Configured external API endpoints"]
+~~~
+
+The Python prototype and browser dashboard are separate parts of the repository. The dashboard's data contract describes how a future backend can supply records; it does not mean that a production API is included or currently connected.
+
+## Repository structure
+
+~~~text
+ai-debris-tracking/
+├── main.py                         # SGP4 sample generation (5 km label threshold)
+├── train_pipeline.py               # Dataset generation + logistic-regression training
+├── live_tracker.py                 # Repeated pair tracking, TCA estimate and risk logging
+├── training_data.csv               # Tracked generated sample dataset
+├── training_data_script.csv        # Dataset generated by training pipeline
+├── collision_risk_model.joblib     # Serialized baseline model
+├── live_tracking_log.csv           # Tracking output
+├── advanced_tracking_log.csv       # Advanced tracking output
+└── frontend/
+    ├── index.html                  # Dashboard shell
+    ├── app.js                      # Shared navigation and page interactions
+    ├── data-layer.js               # Configurable API client and state store
+    ├── data-contracts.md           # Expected future API payloads
+    ├── runtime-config.js           # Blank-by-default runtime configuration
+    ├── pages/                      # Nine dashboard views
+    ├── components/
+    ├── data/
+    └── scripts/
+~~~
+
+## Technology stack
+
+- **Language:** Python, JavaScript, HTML
+- **Orbital mechanics:** SGP4 via sgp4
+- **Numerical/data processing:** NumPy, Pandas
+- **Machine learning:** scikit-learn (Logistic Regression)
+- **Model persistence:** Joblib
+- **Visualisation:** Matplotlib
+- **Frontend:** HTML, CSS/Tailwind CDN, vanilla JavaScript, SVG-based visualisations
+
+## Getting started
+
+### 1. Clone the repository
+
+~~~bash
+git clone https://github.com/joshika2501/ai-debris-tracking.git
+cd ai-debris-tracking
+~~~
+
+### 2. Set up the Python environment
+
+Python 3.10+ is recommended.
+
+**Windows PowerShell**
+
+~~~powershell
+py -3 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install numpy sgp4 pandas scikit-learn joblib matplotlib
+~~~
+
+**macOS / Linux**
+
+~~~bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install numpy sgp4 pandas scikit-learn joblib matplotlib
+~~~
+
+### 3. Generate a dataset and train the baseline model
+
+~~~bash
+python train_pipeline.py
+~~~
+
+The script generates training_data_script.csv, performs a stratified train/test split, prints a confusion matrix and classification report, and saves collision_risk_model.joblib.
+
+### 4. Run the tracking prototype
+
+~~~bash
+python live_tracker.py
+~~~
+
+The script expects collision_risk_model.joblib in the project root. It prints tracking estimates and appends records to advanced_tracking_log.csv. Matplotlib opens an interactive plot.
+
+### 5. Run the frontend
+
+From the repository root:
+
+~~~bash
+python -m http.server 8000 --directory frontend
+~~~
+
+Open <http://localhost:8000>. The dashboard pages can also be opened directly, for example <http://localhost:8000/pages/overview.html>.
+
+The frontend is static and does not require npm for this serving workflow. It uses a Tailwind CDN script and Google Fonts, so those assets require network access.
+
+## Frontend integration
+
+The dashboard data layer is designed to consume a separately hosted API. Its runtime configuration is blank by default, so the UI intentionally shows unavailable or empty data states instead of presenting fabricated operational telemetry.
+
+For the complete list of service names, response shapes, refresh behaviour, and optional realtime message format, see [frontend/data-contracts.md](frontend/data-contracts.md).
+
+To configure an API, provide a base URL and endpoint paths through the documented environment variables, then generate the runtime configuration:
+
+~~~powershell
+$env:DEBRIS_API_BASE_URL = 'https://your-api-host'
+$env:DEBRIS_API_ENDPOINTS = '{"tracking":"/your/tracking/path","conjunctions":"/your/conjunctions/path"}'
+$env:DEBRIS_API_REFRESH_MS = '30000'
+$env:DEBRIS_API_TIMEOUT_MS = '15000'
+node frontend/scripts/write-runtime-config.mjs
+~~~
+
+Use real endpoint paths supplied by the backend implementation; the values above are illustrative. Do not place credentials or secrets in static frontend configuration.
+
+## Data and model workflow
+
+The current scripts use two hard-coded TLE pairs. Dataset rows contain:
+
+- Relative position components: rx, ry, rz
+- Relative velocity components: vx, vy, vz
+- Euclidean separation: distance
+- Binary label: label
+
+The training script labels samples as positive when separation is below **5,000 km**. The separate main.py generator uses a **5 km** threshold, so its labels are not equivalent to the training pipeline's labels. The checked-in CSV files are generated artifacts, not a validated, independently curated conjunction dataset.
+
+## Important technical limitations
+
+These caveats are important when reviewing or extending the project:
+
+1. **Fixed, historical TLE inputs.** The two TLE pairs are embedded in the Python files and carry old epochs. The scripts do not currently fetch or refresh current catalog data from CelesTrak or Space-Track.
+2. **Very limited object coverage.** The Python experiment evaluates one configured pair, not a continuously updated catalogue of satellites and debris.
+3. **Synthetic threshold labels.** The classifier learns a label derived directly from separation in samples generated from the same configured pair. It is a baseline demonstration, not a model trained or validated on independently confirmed collision outcomes.
+4. **Inconsistent label thresholds.** main.py uses 5 km while train_pipeline.py uses 5,000 km. Use the training pipeline's generated dataset for the currently serialized model; do not mix the two datasets without reconciling units and label definitions.
+5. **TCA is approximate.** The live script estimates closest approach using instantaneous relative position and velocity under a linear-motion assumption. It is not a full future orbital re-propagation and numerical conjunction-screening solution.
+6. **Uncertainty proxy is not covariance analysis.** The sigma_pos and pc expressions in live_tracker.py are simplified heuristic calculations. They do not use propagated state covariance, a hard-body-radius model, or a validated probability-of-collision method.
+7. **Risk fusion is heuristic.** The final score combines model probability, distance and TCA factors with the simplified proxy. It must not be interpreted as a calibrated collision probability or used to command a manoeuvre.
+8. **Dashboard/API separation.** The frontend has configurable API contracts, but the committed runtime configuration contains no base URL or endpoints. Several controls explicitly report that live data, inference, or manoeuvre services are not connected. The dashboard is therefore a UI prototype unless a compatible backend is configured.
+
+## Responsible next steps
+
+A scientifically stronger iteration should prioritise:
+
+- Replace embedded TLE strings with timestamped catalogue ingestion and freshness checks.
+- Screen many object pairs over a defined prediction horizon using consistent units and reference frames.
+- Re-propagate candidate conjunctions around TCA and preserve source epochs and provenance.
+- Use defensible covariance propagation and a documented collision-probability method.
+- Build labels from a clearly specified dataset and evaluate with temporal / object-separated splits to reduce leakage.
+- Report class balance, precision, recall, PR-AUC, calibration, and false-negative behaviour; compare against a simple distance baseline.
+- Add automated tests for propagation, units, TCA edge cases, data validation, and risk calculations.
+- Connect the dashboard only to implemented, documented backend endpoints.
+
+## Data sources and references
+
+- [CelesTrak — NORAD GP Element Sets](https://celestrak.org/NORAD/elements/)
+- [Space-Track](https://www.space-track.org/)
+- [SGP4 Python package](https://pypi.org/project/sgp4/)
+- [Skyfield documentation](https://rhodesmill.org/skyfield/)
+
+External catalogue access and API credentials are not configured by this repository.
+
+---
+
+<p align="center">
+  <sub>Built as an experimental exploration of orbital mechanics, machine learning, and space situational awareness.</sub>
+</p>
