@@ -1,0 +1,127 @@
+name: Frontend CI and GitHub Pages Deployment
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate frontend
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check required frontend files
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f frontend/index.html
+          test -f frontend/app.js
+          test -f frontend/data-layer.js
+          test -f frontend/runtime-config.js
+          test -d frontend/pages
+          test -n "$(find frontend/pages -maxdepth 1 -type f -name '*.html' -print -quit)"
+          echo "Required frontend files are present."
+
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r -d '' file; do
+            echo "Checking $file"
+            node --check "$file"
+          done < <(find frontend -type f \( -name '*.js' -o -name '*.mjs' \) -print0)
+
+      - name: Check local HTML assets
+        shell: bash
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          from urllib.parse import urlsplit, unquote
+          import sys
+
+          root = Path("frontend").resolve()
+          errors = []
+
+          class AssetChecker(HTMLParser):
+              def __init__(self, html_file):
+                  super().__init__(convert_charrefs=True)
+                  self.html_file = html_file
+
+              def handle_starttag(self, tag, attrs):
+                  attrs = dict(attrs)
+                  for attr in ("src", "href"):
+                      value = attrs.get(attr)
+                      if not value:
+                          continue
+                      value = value.strip()
+                      parsed = urlsplit(value)
+                      if (not parsed.path or parsed.scheme or parsed.netloc
+                              or value.startswith(("#", "data:", "javascript:", "mailto:", "tel:"))):
+                          continue
+                      target = (self.html_file.parent / unquote(parsed.path)).resolve()
+                      if not target.exists():
+                          errors.append(f"{self.html_file}: missing {attr} target: {value}")
+
+          html_files = sorted(root.rglob("*.html"))
+          if not html_files:
+              print("No HTML files found under frontend/", file=sys.stderr)
+              sys.exit(1)
+
+          for html_file in html_files:
+              checker = AssetChecker(html_file)
+              checker.feed(html_file.read_text(encoding="utf-8"))
+
+          if errors:
+              print("\\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+
+          print(f"Checked local src/href references in {len(html_files)} HTML files.")
+          PY
+
+  deploy:
+    name: Deploy to GitHub Pages
+    needs: validate
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload frontend artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: frontend
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
