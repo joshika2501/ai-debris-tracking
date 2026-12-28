@@ -22,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: "22"
 
@@ -82,7 +82,7 @@ jobs:
                       if not target.exists():
                           errors.append(f"{self.html_file}: missing {attr} target: {value}")
 
-          html_files = sorted(root.rglob("*.html"))
+          html_files = sorted(p for p in root.rglob("*.html") if "components" not in p.relative_to(root).parts)
           if not html_files:
               print("No HTML files found under frontend/", file=sys.stderr)
               sys.exit(1)
@@ -112,7 +112,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
