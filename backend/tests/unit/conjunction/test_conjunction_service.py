@@ -1,8 +1,8 @@
 """Tests for the conjunction screening service with real TLE propagation.
 
-Uses the ISS and NOAA 20 test fixtures.  Since these two objects are
-in different orbital planes (ISS at 51.6° inclination, NOAA 20 at
-97.4°), their trajectories cross.  Whether they produce conjunction
+Uses the ISS and NORAD 40967 test fixtures.  Since these two objects
+are in different orbital planes (ISS at 51.6° inclination, NORAD 40967
+at 97.4°), their trajectories cross.  Whether they produce conjunction
 events within a given window depends on the screening threshold and
 window selection.
 
@@ -32,8 +32,8 @@ from app.services.conjunction.service import ConjunctionService
 from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -41,8 +41,8 @@ def _iss_tle():
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
 
 
-def _noaa20_tle():
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+def _sat40967_tle():
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
 
 
 class TestScreenPair:
@@ -51,7 +51,7 @@ class TestScreenPair:
     def test_no_events_with_tight_threshold(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         start = iss.epoch
         end = start + timedelta(minutes=10)
 
@@ -65,7 +65,7 @@ class TestScreenPair:
     def test_events_with_very_wide_threshold(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         start = iss.epoch
         end = start + timedelta(minutes=30)
 
@@ -79,7 +79,7 @@ class TestScreenPair:
     def test_events_have_provenance(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         start = iss.epoch
         end = start + timedelta(minutes=30)
 
@@ -98,7 +98,7 @@ class TestScreenPair:
     def test_end_before_start_raises(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         start = iss.epoch
         end = start - timedelta(hours=1)
 
@@ -108,7 +108,7 @@ class TestScreenPair:
     def test_equal_start_end_raises(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         t = iss.epoch
 
         with pytest.raises(ScreeningError, match="after start"):
@@ -117,7 +117,7 @@ class TestScreenPair:
     def test_naive_timestamps_treated_as_utc(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         start = iss.epoch.replace(tzinfo=None)
         end = start + timedelta(minutes=10)
 
@@ -131,7 +131,7 @@ class TestScreenAllPairs:
 
     def test_single_pair(self) -> None:
         service = ConjunctionService()
-        tles = [_iss_tle(), _noaa20_tle()]
+        tles = [_iss_tle(), _sat40967_tle()]
         start = tles[0].epoch
         end = start + timedelta(minutes=10)
 
@@ -145,7 +145,7 @@ class TestScreenAllPairs:
     def test_three_objects_gives_three_pairs(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
         iss2 = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS-clone")
 
         tles = [iss, noaa, iss2]
@@ -200,7 +200,7 @@ class TestComputeRelativeStateAt:
     def test_returns_relative_state(self) -> None:
         service = ConjunctionService()
         iss = _iss_tle()
-        noaa = _noaa20_tle()
+        noaa = _sat40967_tle()
 
         rel = service.compute_relative_state_at(iss, noaa, iss.epoch)
 

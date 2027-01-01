@@ -21,8 +21,8 @@ from app.services.risk.service import RiskAssessmentService
 from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -53,7 +53,7 @@ class TestFullRiskPipeline:
 
     def test_wide_screening_produces_assessments(self) -> None:
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         conj_service = ConjunctionService()
         risk_service = RiskAssessmentService()
 
@@ -76,7 +76,7 @@ class TestFullRiskPipeline:
 
     def test_every_assessment_has_provenance(self) -> None:
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         conj_service = ConjunctionService()
         risk_service = RiskAssessmentService()
 

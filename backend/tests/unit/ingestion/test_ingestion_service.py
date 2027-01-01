@@ -12,8 +12,8 @@ from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
     ISS_NORAD_ID,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -51,8 +51,8 @@ def _iss_tle() -> TLERecord:
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS", source="fake:test")
 
 
-def _noaa20_tle() -> TLERecord:
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20", source="fake:test")
+def _sat40967_tle() -> TLERecord:
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967", source="fake:test")
 
 
 class TestIngestionService:
@@ -60,7 +60,7 @@ class TestIngestionService:
 
     @pytest.mark.anyio
     async def test_ingest_group_stores_records_in_cache(self) -> None:
-        provider = FakeProvider(records=[_iss_tle(), _noaa20_tle()])
+        provider = FakeProvider(records=[_iss_tle(), _sat40967_tle()])
         cache = InMemoryTLECache()
         service = IngestionService(provider, cache)
 
@@ -144,7 +144,7 @@ class TestIngestionService:
     def test_get_all_cached(self) -> None:
         provider = FakeProvider()
         cache = InMemoryTLECache()
-        cache.put_many([_iss_tle(), _noaa20_tle()])
+        cache.put_many([_iss_tle(), _sat40967_tle()])
         service = IngestionService(provider, cache)
 
         all_records = service.get_all_cached()

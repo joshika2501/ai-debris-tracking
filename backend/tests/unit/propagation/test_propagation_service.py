@@ -10,8 +10,8 @@ from app.services.propagation.service import PropagationService
 from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -19,8 +19,8 @@ def _iss_tle():
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
 
 
-def _noaa20_tle():
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+def _sat40967_tle():
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
 
 
 class TestPropagationServiceSingle:
@@ -99,7 +99,7 @@ class TestPropagationServiceBatch:
 
     def test_propagate_batch_multiple_objects(self) -> None:
         service = PropagationService()
-        tles = [_iss_tle(), _noaa20_tle()]
+        tles = [_iss_tle(), _sat40967_tle()]
         ts = datetime(2024, 2, 4, 12, 0, 0, tzinfo=UTC)
 
         result = service.propagate_batch(tles, ts)

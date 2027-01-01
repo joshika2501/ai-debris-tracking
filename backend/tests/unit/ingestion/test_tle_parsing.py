@@ -23,9 +23,9 @@ from tests.fixtures.tle.sample_tles import (
     MALFORMED_BAD_LINE_NUMBER,
     MALFORMED_ID_MISMATCH_L2,
     MALFORMED_SHORT,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
-    NOAA20_NORAD_ID,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
+    SAT40967_NORAD_ID,
     THREE_LINE_BLOCK,
     TWO_LINE_BLOCK,
 )
@@ -40,8 +40,8 @@ class TestChecksum:
     def test_iss_line2_checksum(self) -> None:
         assert compute_checksum(ISS_LINE2) == int(ISS_LINE2[68])
 
-    def test_noaa20_line1_checksum(self) -> None:
-        assert compute_checksum(NOAA20_LINE1) == int(NOAA20_LINE1[68])
+    def test_sat40967_line1_checksum(self) -> None:
+        assert compute_checksum(SAT40967_LINE1) == int(SAT40967_LINE1[68])
 
     def test_validate_checksum_passes_for_valid_line(self) -> None:
         validate_checksum(ISS_LINE1, 1)
@@ -71,9 +71,9 @@ class TestParseTLE:
         assert record.line1 == ISS_LINE1
         assert record.line2 == ISS_LINE2
 
-    def test_parse_noaa20_tle(self) -> None:
-        record = parse_tle(NOAA20_LINE1, NOAA20_LINE2)
-        assert record.norad_id == NOAA20_NORAD_ID
+    def test_parse_sat40967_tle(self) -> None:
+        record = parse_tle(SAT40967_LINE1, SAT40967_LINE2)
+        assert record.norad_id == SAT40967_NORAD_ID
 
     def test_epoch_is_utc_aware(self) -> None:
         record = parse_tle(ISS_LINE1, ISS_LINE2)
@@ -137,7 +137,7 @@ class TestParseTLEBatch:
         assert len(errors) == 0
         assert records[0].norad_id == ISS_NORAD_ID
         assert records[0].name == ISS_NAME
-        assert records[1].norad_id == NOAA20_NORAD_ID
+        assert records[1].norad_id == SAT40967_NORAD_ID
 
     def test_parse_two_line_block(self) -> None:
         records, errors = parse_tle_batch(TWO_LINE_BLOCK)
@@ -150,7 +150,7 @@ class TestParseTLEBatch:
         assert len(errors) == 0
 
     def test_mixed_valid_and_invalid(self) -> None:
-        block = f"{ISS_LINE1}\n{ISS_LINE2}\n{MALFORMED_SHORT}\n{NOAA20_LINE1}\n{NOAA20_LINE2}"
+        block = f"{ISS_LINE1}\n{ISS_LINE2}\n{MALFORMED_SHORT}\n{SAT40967_LINE1}\n{SAT40967_LINE2}"
         records, errors = parse_tle_batch(block)
         assert len(records) == 2
         assert len(errors) == 1

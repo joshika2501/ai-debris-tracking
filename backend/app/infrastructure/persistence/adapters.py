@@ -48,11 +48,11 @@ class SQLAlchemyTLERepository:
 
     async def save(self, record: TLERecord, *, batch_id: str | None = None) -> str:
         row = tle_record_to_row(record, batch_id=batch_id)
-        self._session.add(row)
         try:
-            await self._session.flush()
+            async with self._session.begin_nested():
+                self._session.add(row)
+                await self._session.flush()
         except IntegrityError:
-            await self._session.rollback()
             logger.debug(
                 "Duplicate TLE skipped: norad_id=%d epoch=%s",
                 record.norad_id,
@@ -67,12 +67,17 @@ class SQLAlchemyTLERepository:
         saved = 0
         for record in records:
             row = tle_record_to_row(record, batch_id=batch_id)
-            self._session.add(row)
             try:
-                await self._session.flush()
+                async with self._session.begin_nested():
+                    self._session.add(row)
+                    await self._session.flush()
                 saved += 1
             except IntegrityError:
-                await self._session.rollback()
+                logger.debug(
+                    "Duplicate TLE skipped in batch: norad_id=%d epoch=%s",
+                    record.norad_id,
+                    record.epoch,
+                )
         return saved
 
     async def get_latest(self, norad_id: int) -> TLERecord | None:
@@ -134,11 +139,11 @@ class SQLAlchemyConjunctionEventRepository:
 
     async def save(self, event: ConjunctionEvent) -> str:
         row = conjunction_event_to_row(event)
-        self._session.add(row)
         try:
-            await self._session.flush()
+            async with self._session.begin_nested():
+                self._session.add(row)
+                await self._session.flush()
         except IntegrityError:
-            await self._session.rollback()
             logger.debug("Duplicate conjunction event skipped: %s", event.event_id)
             return ""
         return row.id
@@ -193,11 +198,11 @@ class SQLAlchemyRiskAssessmentRepository:
 
     async def save(self, assessment: RiskAssessment) -> str:
         row = risk_assessment_to_row(assessment)
-        self._session.add(row)
         try:
-            await self._session.flush()
+            async with self._session.begin_nested():
+                self._session.add(row)
+                await self._session.flush()
         except IntegrityError:
-            await self._session.rollback()
             logger.debug(
                 "Duplicate risk assessment skipped: %s", assessment.assessment_id
             )

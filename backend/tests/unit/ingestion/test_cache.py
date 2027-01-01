@@ -8,9 +8,9 @@ from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
     ISS_NORAD_ID,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
-    NOAA20_NORAD_ID,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
+    SAT40967_NORAD_ID,
 )
 
 
@@ -18,8 +18,8 @@ def _make_iss_tle():
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
 
 
-def _make_noaa20_tle():
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+def _make_sat40967_tle():
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
 
 
 class TestInMemoryTLECache:
@@ -38,7 +38,7 @@ class TestInMemoryTLECache:
 
     def test_put_many_counts_new_records(self) -> None:
         cache = InMemoryTLECache()
-        tles = [_make_iss_tle(), _make_noaa20_tle()]
+        tles = [_make_iss_tle(), _make_sat40967_tle()]
         new_count = cache.put_many(tles)
         assert new_count == 2
 
@@ -51,10 +51,10 @@ class TestInMemoryTLECache:
 
     def test_get_all_returns_all_entries(self) -> None:
         cache = InMemoryTLECache()
-        cache.put_many([_make_iss_tle(), _make_noaa20_tle()])
+        cache.put_many([_make_iss_tle(), _make_sat40967_tle()])
         all_records = cache.get_all()
         norad_ids = {r.norad_id for r in all_records}
-        assert norad_ids == {ISS_NORAD_ID, NOAA20_NORAD_ID}
+        assert norad_ids == {ISS_NORAD_ID, SAT40967_NORAD_ID}
 
     def test_size_reflects_entries(self) -> None:
         cache = InMemoryTLECache()

@@ -6,7 +6,7 @@ stack from TLE parsing to event classification.
 
 Scientific note:
     These tests verify system behaviour, not astrophysical predictions.
-    The ISS and NOAA-20 fixture TLEs have different orbital planes
+    The ISS and NORAD 40967 fixture TLEs have different orbital planes
     (~51.6° vs ~97.4°), so their ground tracks cross but whether
     they produce close approaches within a given short window depends
     on the specific epoch and threshold.
@@ -25,8 +25,8 @@ from app.services.conjunction.service import ConjunctionService
 from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -59,7 +59,7 @@ class TestFullScreeningPipeline:
     def test_wide_threshold_captures_all_passes(self) -> None:
         """With a threshold larger than Earth diameter, every timestep is below threshold."""
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         service = ConjunctionService()
 
         thresholds = ScreeningThresholds(
@@ -80,7 +80,7 @@ class TestFullScreeningPipeline:
     def test_event_tca_within_screening_window(self) -> None:
         """Every event's TCA should fall within the screening window."""
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         service = ConjunctionService()
         start = iss.epoch
         end = start + timedelta(minutes=30)
@@ -94,7 +94,7 @@ class TestFullScreeningPipeline:
     def test_miss_distance_non_negative(self) -> None:
         """Miss distance should always be >= 0."""
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         service = ConjunctionService()
         start = iss.epoch
         end = start + timedelta(minutes=20)
@@ -108,7 +108,7 @@ class TestFullScreeningPipeline:
     def test_event_frames_are_teme(self) -> None:
         """All events should report the TEME frame."""
         iss = parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
-        noaa = parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+        noaa = parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
         service = ConjunctionService()
         start = iss.epoch
         end = start + timedelta(minutes=20)

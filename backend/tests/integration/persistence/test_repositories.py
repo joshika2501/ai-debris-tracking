@@ -2,6 +2,13 @@
 
 Uses an in-memory SQLite database via aiosqlite to test real
 SQL operations without requiring a PostgreSQL instance.
+
+The engine fixture disables pysqlite's legacy autocommit so that
+SQLAlchemy issues explicit BEGIN statements.  Without this, SQLite's
+RELEASE SAVEPOINT auto-commits the enclosing transaction, making
+outer-transaction rollback impossible.  This matches PostgreSQL's
+default behaviour and is the SQLAlchemy-recommended configuration
+for SAVEPOINT support on SQLite.
 """
 
 from __future__ import annotations
@@ -9,6 +16,8 @@ from __future__ import annotations
 from datetime import UTC, datetime, timedelta
 
 import pytest
+from sqlalchemy import event
+from sqlalchemy.exc import OperationalError
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
 from app.domain.conjunction.models import (
@@ -42,6 +51,15 @@ EPOCH = datetime(2024, 2, 4, 12, 25, 16, tzinfo=UTC)
 @pytest.fixture
 async def session():
     engine = create_async_engine("sqlite+aiosqlite://", echo=False)
+
+    @event.listens_for(engine.sync_engine, "connect")
+    def _disable_pysqlite_autocommit(dbapi_conn, connection_record):
+        dbapi_conn.isolation_level = None
+
+    @event.listens_for(engine.sync_engine, "begin")
+    def _emit_begin(conn):
+        conn.exec_driver_sql("BEGIN")
+
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
 
@@ -448,3 +466,175 @@ class TestTransactionBehavior:
 
         results = await repo.list_by_object(25544)
         assert len(results) == 1
+
+
+# -- SAVEPOINT Isolation Tests (A1 Remediation) --------------------------------
+
+
+class TestSavepointIsolation:
+    """Verify that duplicate-handling uses SAVEPOINTs so a failed insert
+    does not roll back previously successful records in the same session."""
+
+    # Scenario A: batch with duplicate in the middle
+    @pytest.mark.anyio
+    async def test_batch_duplicate_in_middle_preserves_others(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyTLERepository(session)
+        await repo.save(_make_tle(epoch=EPOCH))
+        await session.commit()
+
+        batch = [
+            _make_tle(epoch=EPOCH + timedelta(hours=1)),
+            _make_tle(epoch=EPOCH),  # duplicate
+            _make_tle(epoch=EPOCH + timedelta(hours=2)),
+        ]
+        count = await repo.save_batch(batch)
+        await session.commit()
+
+        assert count == 2
+        results = await repo.list_by_object(25544)
+        assert len(results) == 3
+
+    # Scenario B: all records are duplicates
+    @pytest.mark.anyio
+    async def test_all_duplicates_returns_zero_and_session_usable(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyTLERepository(session)
+        await repo.save(_make_tle(epoch=EPOCH))
+        await repo.save(_make_tle(epoch=EPOCH + timedelta(hours=1)))
+        await session.commit()
+
+        batch = [
+            _make_tle(epoch=EPOCH),
+            _make_tle(epoch=EPOCH + timedelta(hours=1)),
+        ]
+        count = await repo.save_batch(batch)
+        assert count == 0
+
+        results = await repo.list_by_object(25544)
+        assert len(results) == 2
+
+        new_id = await repo.save(_make_tle(epoch=EPOCH + timedelta(hours=5)))
+        await session.commit()
+        assert new_id != ""
+        assert len(await repo.list_by_object(25544)) == 3
+
+    # Scenario C: outer transaction rollback undoes uncommitted save
+    @pytest.mark.anyio
+    async def test_outer_transaction_rollback_undoes_save(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyTLERepository(session)
+        await repo.save(_make_tle(epoch=EPOCH))
+        await session.rollback()
+
+        results = await repo.list_by_object(25544)
+        assert len(results) == 0
+
+    # Scenario D: duplicate inside an outer transaction with rollback
+    @pytest.mark.anyio
+    async def test_duplicate_inside_outer_transaction_then_rollback(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyTLERepository(session)
+        await repo.save(_make_tle(epoch=EPOCH))
+        await session.commit()
+
+        await repo.save(_make_tle(epoch=EPOCH + timedelta(hours=1)))
+        dup_id = await repo.save(_make_tle(epoch=EPOCH))
+        assert dup_id == ""
+        await repo.save(_make_tle(epoch=EPOCH + timedelta(hours=2)))
+        await session.rollback()
+
+        results = await repo.list_by_object(25544)
+        assert len(results) == 1
+        assert results[0].epoch == EPOCH
+
+    # Scenario E: non-integrity database error propagates
+    @pytest.mark.anyio
+    async def test_non_integrity_error_propagates(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyTLERepository(session)
+        await repo.save(_make_tle(epoch=EPOCH))
+        await session.commit()
+
+        await session.execute(
+            __import__("sqlalchemy").text("DROP TABLE tle_records")
+        )
+
+        with pytest.raises(OperationalError):
+            await repo.save(_make_tle(epoch=EPOCH + timedelta(hours=1)))
+
+    # Scenario F: conjunction and risk duplicate + outer transaction
+    @pytest.mark.anyio
+    async def test_conjunction_duplicate_preserves_outer_transaction(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyConjunctionEventRepository(session)
+        first_id = await repo.save(_make_conjunction(event_id="evt-f-001"))
+        await session.commit()
+        assert first_id != ""
+
+        dup_id = await repo.save(_make_conjunction(event_id="evt-f-001"))
+        assert dup_id == ""
+
+        second_id = await repo.save(_make_conjunction(event_id="evt-f-002"))
+        await session.commit()
+        assert second_id != ""
+
+        result = await repo.get_by_event_id("evt-f-002")
+        assert result is not None
+
+    @pytest.mark.anyio
+    async def test_conjunction_outer_rollback_not_committed(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyConjunctionEventRepository(session)
+        await repo.save(_make_conjunction(event_id="evt-g-001"))
+        await session.commit()
+
+        await repo.save(_make_conjunction(event_id="evt-g-002"))
+        dup_id = await repo.save(_make_conjunction(event_id="evt-g-001"))
+        assert dup_id == ""
+        await session.rollback()
+
+        assert await repo.get_by_event_id("evt-g-001") is not None
+        assert await repo.get_by_event_id("evt-g-002") is None
+
+    @pytest.mark.anyio
+    async def test_risk_duplicate_preserves_outer_transaction(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyRiskAssessmentRepository(session)
+        first_id = await repo.save(_make_assessment(assessment_id="asmt-f-001"))
+        await session.commit()
+        assert first_id != ""
+
+        dup_id = await repo.save(_make_assessment(assessment_id="asmt-f-001"))
+        assert dup_id == ""
+
+        second_id = await repo.save(_make_assessment(assessment_id="asmt-f-002"))
+        await session.commit()
+        assert second_id != ""
+
+        result = await repo.get_by_assessment_id("asmt-f-002")
+        assert result is not None
+
+    @pytest.mark.anyio
+    async def test_risk_outer_rollback_not_committed(
+        self, session: AsyncSession
+    ) -> None:
+        repo = SQLAlchemyRiskAssessmentRepository(session)
+        await repo.save(_make_assessment(assessment_id="asmt-g-001"))
+        await session.commit()
+
+        await repo.save(_make_assessment(assessment_id="asmt-g-002"))
+        dup_id = await repo.save(_make_assessment(assessment_id="asmt-g-001"))
+        assert dup_id == ""
+        await session.rollback()
+
+        assert await repo.get_by_assessment_id("asmt-g-001") is not None
+        assert await repo.get_by_assessment_id("asmt-g-002") is None

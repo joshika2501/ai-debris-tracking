@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends
@@ -21,9 +22,14 @@ router = APIRouter()
 CacheDep = Annotated[TLECache, Depends(get_tle_cache)]
 
 
+def _utc_now() -> datetime:
+    return datetime.now(UTC)
+
+
 @router.get("/tracking", tags=["tracking"], response_model=TrackingResponse)
 async def get_tracking(cache: CacheDep) -> TrackingResponse:
     """Return all cached orbital objects with their latest positions."""
+    now = _utc_now()
     records = cache.get_all()
     objects: list[TrackingObjectSchema] = []
 
@@ -33,7 +39,7 @@ async def get_tracking(cache: CacheDep) -> TrackingResponse:
         alt: float | None = None
 
         try:
-            state = propagate_at(tle, tle.epoch)
+            state = propagate_at(tle, now)
             geo = teme_to_geodetic(state)
             lat = geo.latitude_deg
             lon = geo.longitude_deg

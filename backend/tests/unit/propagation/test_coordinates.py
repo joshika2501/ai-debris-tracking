@@ -20,8 +20,8 @@ from app.domain.orbital.tle import parse_tle
 from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -29,8 +29,8 @@ def _iss_tle():
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
 
 
-def _noaa20_tle():
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+def _sat40967_tle():
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
 
 
 class TestGMST:
@@ -72,12 +72,12 @@ class TestTEMEToGeodetic:
             f"ISS altitude {geo.altitude_km:.1f} km outside expected range"
         )
 
-    def test_noaa20_altitude_matches_elements(self) -> None:
-        tle = _noaa20_tle()
+    def test_sat40967_altitude_matches_elements(self) -> None:
+        tle = _sat40967_tle()
         state = propagate_at(tle, tle.epoch)
         geo = teme_to_geodetic(state)
         assert 400.0 < geo.altitude_km < 600.0, (
-            f"NOAA 20 altitude {geo.altitude_km:.1f} km outside expected range"
+            f"NORAD 40967 altitude {geo.altitude_km:.1f} km outside expected range"
         )
 
     def test_longitude_in_range(self) -> None:

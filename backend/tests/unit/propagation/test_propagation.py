@@ -5,7 +5,7 @@ epoch should return a position consistent with the orbital elements
 (the satellite should be at the expected altitude for its orbit type).
 
 ISS: LEO, ~420 km altitude, period ~92 minutes.
-NOAA 20: Sun-synchronous LEO, ~830 km altitude.
+NORAD 40967: Sun-synchronous LEO, ~530 km altitude.
 """
 
 from __future__ import annotations
@@ -27,8 +27,8 @@ from tests.fixtures.tle.sample_tles import (
     ISS_LINE1,
     ISS_LINE2,
     ISS_NORAD_ID,
-    NOAA20_LINE1,
-    NOAA20_LINE2,
+    SAT40967_LINE1,
+    SAT40967_LINE2,
 )
 
 
@@ -36,8 +36,8 @@ def _iss_tle():
     return parse_tle(ISS_LINE1, ISS_LINE2, name="ISS")
 
 
-def _noaa20_tle():
-    return parse_tle(NOAA20_LINE1, NOAA20_LINE2, name="NOAA 20")
+def _sat40967_tle():
+    return parse_tle(SAT40967_LINE1, SAT40967_LINE2, name="NORAD 40967")
 
 
 def _vector_magnitude(v: Vector3) -> float:
@@ -98,12 +98,12 @@ class TestPropagateAt:
             f"ISS altitude {altitude:.1f} km is not in expected LEO range"
         )
 
-    def test_noaa20_altitude_matches_elements(self) -> None:
-        tle = _noaa20_tle()
+    def test_sat40967_altitude_matches_elements(self) -> None:
+        tle = _sat40967_tle()
         state = propagate_at(tle, tle.epoch)
         altitude = _vector_magnitude(state.position) - 6378.137
         assert 400.0 < altitude < 600.0, (
-            f"NOAA 20 altitude {altitude:.1f} km is not in expected range"
+            f"NORAD 40967 altitude {altitude:.1f} km is not in expected range"
         )
 
     def test_velocity_magnitude_is_reasonable(self) -> None:

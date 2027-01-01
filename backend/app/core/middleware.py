@@ -46,11 +46,6 @@ class RequestIdMiddleware(BaseHTTPMiddleware):
     ) -> Response:
         rid = _sanitize_request_id(request.headers.get("x-request-id"))
         token = request_id_ctx.set(rid)
-        # Reset only on the success path. On unhandled exceptions the value
-        # must stay set because FastAPI routes the Exception handler to
-        # ServerErrorMiddleware, which runs *outside* BaseHTTPMiddleware —
-        # after dispatch's finally block. Resetting here would clear the ID
-        # before that handler reads it.
         completed = False
         try:
             start = time.monotonic()
